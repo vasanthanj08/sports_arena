@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #141E33;
+      --surface-light: #1E293B;
+      --text: #E8ECF4;
+      --primary: #00E676;
+      --secondary: #1B5E20;
+      --accent: #3B82F6;
+      --gold: #FFD700;
+      --silver: #C0C0C0;
+      --bronze: #CD7F32;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .glass-panel {
+      background: rgba(20, 30, 51, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+    }
+
+    .nav-link {
+      transition: all 0.2s ease;
+      color: rgba(232, 236, 244, 0.6);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(0, 230, 118, 0.1);
+    }
+
+    .field-lines {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px), repeating-linear-gradient(0deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-light);
+      border-radius: 10px
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary)
+    }
+
+    .podium-card {
+      transition: transform 0.3s ease;
+    }
+
+    .podium-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .rank-up {
+      color: var(--primary);
+    }
+
+    .rank-down {
+      color: #EF4444;
+    }
+
+    .table-row-hover:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+  </style>
+</head>
+
+<body class="h-full">
+  <div class="field-lines"></div>
+
+  <!-- Sidebar (User) -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#080D1A] border-r border-white/5 z-50 hidden lg:flex flex-col">
+    <div class="p-8 flex items-center gap-3">
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+        <rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)"
+          stroke-width="2" />
+        <circle cx="24" cy="24" r="3" fill="var(--primary)" />
+      </svg>
+      <span class="font-display tracking-widest text-xl">SPORTS <span style="color:var(--primary)">ARENA</span></span>
+    </div>
+    <nav class="flex-1 px-4 space-y-2">
+      <a href="userdashboard.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        Home
+      </a>
+      <a href="mybooking.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        My Bookings
+      </a>
+      <a href="findvenues.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        Find Venues
+      </a>
+      <a href="leaderboard.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
+          <path d="M4 22h16" />
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+        </svg>
+        Leaderboards
+      </a>
+      <a href="wallet.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+        Wallet
+      </a>
+    </nav>
+    <div class="p-6 mt-auto border-t border-white/5">
+      <p class="text-[10px] text-white/30 uppercase tracking-[0.2em] mb-4">Your Rank</p>
+      <div class="bg-primary/10 border border-primary/20 rounded-xl p-3">
+        <p class="text-xs font-bold text-primary">#42 GLOBAL</p>
+        <div class="w-full bg-white/10 h-1 rounded-full overflow-hidden mt-2">
+          <div class="bg-primary h-full w-1/3"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="lg:ml-64 flex flex-col min-h-screen">
+    <header
+      class="sticky top-0 z-40 bg-[#0B1120]/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-4 flex-1">
+        <h2 class="font-display text-2xl tracking-widest">ARENA <span class="text-primary">LEADERS</span></h2>
+      </div>
+      <div class="flex items-center gap-4">
+        <button class="p-2 glass-panel hover:bg-white/5 relative">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+        <div class="flex items-center gap-2 glass-panel p-1 pr-3">
+          <div
+            class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-[#0B1120] font-bold text-xs">
+            JD</div>
+          <span class="text-sm font-bold hidden sm:inline-block">John Doe</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 lg:p-10 max-w-7xl mx-auto w-full space-y-10">
+
+      <!-- Filters -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <p class="opacity-60">Top performing athletes across all sports this season.</p>
+        <div class="flex bg-surface p-1 rounded-xl border border-white/5">
+          <button class="px-6 py-2 rounded-lg bg-primary text-[#0B1120] font-bold text-sm">Global</button>
+          <button class="px-6 py-2 rounded-lg text-sm font-medium opacity-60 hover:opacity-100">Friends</button>
+          <button class="px-6 py-2 rounded-lg text-sm font-medium opacity-60 hover:opacity-100">Local</button>
+        </div>
+      </div>
+
+      <!-- Podium -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end px-4">
+        <!-- 2nd -->
+        <div class="order-2 md:order-1">
+          <div class="podium-card glass-panel rounded-3xl p-6 text-center border-t-4 relative overflow-hidden"
+            style="border-color:var(--silver)">
+            <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full blur-2xl"
+              style="background:var(--silver);opacity:0.06"></div>
+            <div class="w-20 h-20 mx-auto rounded-full p-1 mb-4 relative" style="border:4px solid var(--silver)">
+              <img src="https://i.pravatar.cc/150?u=2" class="w-full h-full rounded-full object-cover" alt="Rank 2">
+              <div
+                class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm text-[#0B1120]"
+                style="background:var(--silver)">2</div>
+            </div>
+            <h3 class="font-bold text-lg">Marcus Chen</h3>
+            <p class="text-xs opacity-50 mb-4">Badminton Elite</p>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-white/5 p-2 rounded-xl">
+                <p class="text-[10px] opacity-40 uppercase">Wins</p>
+                <p class="font-bold text-primary">142</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-xl">
+                <p class="text-[10px] opacity-40 uppercase">Points</p>
+                <p class="font-bold">8,420</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 1st -->
+        <div class="order-1 md:order-2">
+          <div
+            class="podium-card glass-panel rounded-3xl p-8 text-center border-t-4 scale-105 shadow-2xl shadow-primary/10 relative overflow-hidden"
+            style="border-color:var(--gold)">
+            <div class="absolute -top-10 -left-10 w-32 h-32 rounded-full blur-3xl"
+              style="background:var(--gold);opacity:0.1"></div>
+            <div class="w-28 h-28 mx-auto rounded-full p-1.5 mb-6 relative" style="border:4px solid var(--gold)">
+              <img src="https://i.pravatar.cc/150?u=1" class="w-full h-full rounded-full object-cover" alt="Rank 1">
+              <div
+                class="absolute -bottom-3 -right-3 w-10 h-10 rounded-full flex items-center justify-center font-bold text-xl ring-4 ring-[#0B1120] text-[#0B1120]"
+                style="background:var(--gold)">1</div>
+            </div>
+            <h3 class="font-bold text-2xl">Elena Rodriguez</h3>
+            <p class="text-sm text-primary font-medium mb-6">Football Legend • MVP</p>
+            <div class="grid grid-cols-2 gap-4 text-center">
+              <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                <p class="text-xs opacity-40 uppercase tracking-widest">Wins</p>
+                <p class="text-2xl font-display text-primary">189</p>
+              </div>
+              <div class="bg-white/5 p-3 rounded-2xl border border-white/5">
+                <p class="text-xs opacity-40 uppercase tracking-widest">Points</p>
+                <p class="text-2xl font-display">12,550</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- 3rd -->
+        <div class="order-3">
+          <div class="podium-card glass-panel rounded-3xl p-6 text-center border-t-4 relative overflow-hidden"
+            style="border-color:var(--bronze)">
+            <div class="w-20 h-20 mx-auto rounded-full p-1 mb-4 relative" style="border:4px solid var(--bronze)">
+              <img src="https://i.pravatar.cc/150?u=3" class="w-full h-full rounded-full object-cover" alt="Rank 3">
+              <div
+                class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm text-[#0B1120]"
+                style="background:var(--bronze)">3</div>
+            </div>
+            <h3 class="font-bold text-lg">James Wilson</h3>
+            <p class="text-xs opacity-50 mb-4">Cricket Specialist</p>
+            <div class="grid grid-cols-2 gap-2 text-center">
+              <div class="bg-white/5 p-2 rounded-xl">
+                <p class="text-[10px] opacity-40 uppercase">Wins</p>
+                <p class="font-bold text-primary">128</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-xl">
+                <p class="text-[10px] opacity-40 uppercase">Points</p>
+                <p class="font-bold">7,910</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rankings Table -->
+      <div class="glass-panel rounded-3xl overflow-hidden">
+        <div class="px-8 py-6 border-b border-white/5 flex items-center justify-between">
+          <h2 class="font-display text-2xl tracking-widest">GLOBAL RANKINGS</h2>
+          <select
+            class="bg-surface border border-white/10 rounded-lg px-4 py-2 text-xs font-bold outline-none focus:border-primary">
+            <option>All Sports</option>
+            <option>Football</option>
+            <option>Cricket</option>
+            <option>Badminton</option>
+          </select>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left">
+            <thead>
+              <tr class="text-[10px] uppercase tracking-widest opacity-40 bg-white/[0.02]">
+                <th class="px-8 py-4">Rank</th>
+                <th class="px-8 py-4">Player</th>
+                <th class="px-8 py-4 text-center">Sport</th>
+                <th class="px-8 py-4 text-center">Win Rate</th>
+                <th class="px-8 py-4 text-center">Matches</th>
+                <th class="px-8 py-4 text-right">Points</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/5">
+              <tr class="table-row-hover transition-colors">
+                <td class="px-8 py-5">
+                  <div class="flex items-center gap-2 font-bold text-lg">4 <span class="rank-up text-[10px]">▲ 1</span>
+                  </div>
+                </td>
+                <td class="px-8 py-5">
+                  <div class="flex items-center gap-3"><img src="https://i.pravatar.cc/150?u=4"
+                      class="w-10 h-10 rounded-full border border-white/10">
+                    <div>
+                      <p class="font-bold text-sm">Sarah Jenkins</p>
+                      <p class="text-[10px] opacity-40">Pro Athlete</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-5 text-center"><span
+                    class="text-[10px] px-2 py-1 rounded bg-accent/10 text-accent font-bold">TENNIS</span></td>
+                <td class="px-8 py-5 text-center">
+                  <div class="w-24 mx-auto bg-white/5 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-primary h-full w-[82%]"></div>
+                  </div>
+                  <p class="text-[10px] mt-1 font-bold">82%</p>
+                </td>
+                <td class="px-8 py-5 text-center font-medium opacity-60">142</td>
+                <td class="px-8 py-5 text-right font-bold text-primary">7,420</td>
+              </tr>
+              <tr class="table-row-hover transition-colors">
+                <td class="px-8 py-5">
+                  <div class="flex items-center gap-2 font-bold text-lg">5 <span class="rank-down text-[10px]">▼
+                      1</span></div>
+                </td>
+                <td class="px-8 py-5">
+                  <div class="flex items-center gap-3"><img src="https://i.pravatar.cc/150?u=5"
+                      class="w-10 h-10 rounded-full border border-white/10">
+                    <div>
+                      <p class="font-bold text-sm">David Miller</p>
+                      <p class="text-[10px] opacity-40">Hustler</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-5 text-center"><span
+                    class="text-[10px] px-2 py-1 rounded bg-primary/10 text-primary font-bold">FOOTBALL</span></td>
+                <td class="px-8 py-5 text-center">
+                  <div class="w-24 mx-auto bg-white/5 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-primary h-full w-[78%]"></div>
+                  </div>
+                  <p class="text-[10px] mt-1 font-bold">78%</p>
+                </td>
+                <td class="px-8 py-5 text-center font-medium opacity-60">210</td>
+                <td class="px-8 py-5 text-right font-bold text-primary">6,890</td>
+              </tr>
+              <!-- Current User Row -->
+              <tr class="bg-primary/5 border-l-4 border-l-primary">
+                <td class="px-8 py-5">
+                  <div class="flex items-center gap-2 font-bold text-lg text-primary">42 <span
+                      class="rank-up text-[10px]">▲ 4</span></div>
+                </td>
+                <td class="px-8 py-5">
+                  <div class="flex items-center gap-3">
+                    <div
+                      class="w-10 h-10 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center font-bold text-primary">
+                      JD</div>
+                    <div>
+                      <p class="font-bold text-sm text-primary">John Doe (You)</p>
+                      <p class="text-[10px] opacity-60">Intermediate</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="px-8 py-5 text-center"><span
+                    class="text-[10px] px-2 py-1 rounded bg-white/10 font-bold uppercase">Multi-Sport</span></td>
+                <td class="px-8 py-5 text-center">
+                  <div class="w-24 mx-auto bg-white/5 rounded-full h-1.5 overflow-hidden">
+                    <div class="bg-primary h-full w-[52%]"></div>
+                  </div>
+                  <p class="text-[10px] mt-1 font-bold">52%</p>
+                </td>
+                <td class="px-8 py-5 text-center font-medium opacity-60">24</td>
+                <td class="px-8 py-5 text-right font-bold text-primary">1,240</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="p-6 bg-white/[0.02] text-center">
+          <button
+            class="text-sm font-bold opacity-40 hover:opacity-100 transition-opacity uppercase tracking-widest">Load
+            More Athletes</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-auto p-10 border-t border-white/5">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 opacity-40 text-xs">
+        <p>© 2026 Sports Arena. Keep pushing your limits.</p>
+        <div class="flex gap-6"><a href="#" class="hover:text-primary">Rules & Regulations</a><a href="#"
+            class="hover:text-primary">Point System</a></div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

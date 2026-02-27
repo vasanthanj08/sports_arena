@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #141E33;
+      --surface-light: #1E293B;
+      --text: #E8ECF4;
+      --primary: #00E676;
+      --secondary: #1B5E20;
+      --accent: #3B82F6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .glass-panel {
+      background: rgba(20, 30, 51, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+    }
+
+    .nav-link {
+      transition: all 0.2s ease;
+      color: rgba(232, 236, 244, 0.6);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(0, 230, 118, 0.1);
+    }
+
+    .status-pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--primary);
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: 0 0 8px var(--primary);
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+
+      70% {
+        transform: scale(1.2);
+        opacity: 1;
+      }
+
+      100% {
+        transform: scale(0.95);
+        opacity: 0.8;
+      }
+    }
+
+    .field-lines {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background:
+        repeating-linear-gradient(90deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px),
+        repeating-linear-gradient(0deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px);
+    }
+
+    .custom-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 8px;
+    }
+
+    .custom-table tr {
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.2s;
+    }
+
+    .custom-table tr:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Hide scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+
+<body class="h-full">
+  <div class="field-lines"></div>
+
+  <!-- Sidebar (Owner) -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#080D1A] border-r border-white/5 z-50 hidden lg:flex flex-col">
+    <div class="p-8 flex items-center gap-3">
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+        <rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)"
+          stroke-width="2" />
+        <circle cx="24" cy="24" r="3" fill="var(--primary)" />
+      </svg>
+      <span class="font-display tracking-widest text-xl">SPORTS <span style="color:var(--primary)">ARENA</span></span>
+    </div>
+    <nav class="flex-1 px-4 space-y-1">
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-4">Management</p>
+      <a href="turfowner.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>
+        Dashboard
+      </a>
+      <a href="myturfs.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M3 3v18h18" />
+          <path d="M18 17V9" />
+          <path d="M13 17V5" />
+          <path d="M8 17v-3" />
+        </svg>
+        My Turfs
+      </a>
+      <a href="booking.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>
+        Bookings
+      </a>
+      <a href="slotmanagement.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>
+        Slot Management
+      </a>
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-6">Finance</p>
+      <a href="earnings.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+        Earnings
+      </a>
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-6">Feedback</p>
+      <a href="reviews.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>
+        Reviews
+      </a>
+    </nav>
+    <div class="p-6 mt-auto border-t border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">OP
+        </div>
+        <div>
+          <p class="text-xs font-bold">Turf Owner</p>
+          <p class="text-[10px] opacity-40">Pro Account</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="lg:ml-64 flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header
+      class="sticky top-0 z-40 bg-bg/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-lg text-primary">AADUKALAM</h2>
+        <p class="text-xs opacity-50">Monday, 09 Feb 2026</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button class="p-2 glass-panel hover:bg-white/5 relative">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+          </svg>
+          <span class="absolute top-1 right-1 w-2 h-2 bg-primary rounded-full"></span>
+        </button>
+        <div class="h-8 w-[1px] bg-white/10 mx-2"></div>
+        <button class="flex items-center gap-3 p-1 pr-3 glass-panel">
+          <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" class="w-8 h-8 rounded-lg bg-surface-light"
+            alt="Profile">
+          <span class="text-sm font-medium hidden sm:block">Aadukalam</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="opacity-40">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 lg:p-10 space-y-10 max-w-[1600px] mx-auto w-full">
+
+      <!-- Stats Cards -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="glass-panel p-6 border-l-4 border-l-primary">
+          <p class="text-xs font-bold opacity-50 uppercase tracking-widest mb-1">Monthly Revenue</p>
+          <p class="text-3xl font-display text-primary">$12,450.00</p>
+          <div class="mt-2 flex items-center gap-1 text-[10px] text-primary">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+            +14.2% from last month
+          </div>
+        </div>
+        <div class="glass-panel p-6 border-l-4 border-l-accent">
+          <p class="text-xs font-bold opacity-50 uppercase tracking-widest mb-1">Total Bookings</p>
+          <p class="text-3xl font-display">482</p>
+          <div class="mt-2 flex items-center gap-1 text-[10px] text-accent">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+              <polyline points="17 6 23 6 23 12" />
+            </svg>
+            +8.1% vs target
+          </div>
+        </div>
+        <div class="glass-panel p-6 border-l-4 border-l-yellow-500">
+          <p class="text-xs font-bold opacity-50 uppercase tracking-widest mb-1">Today's Schedule</p>
+          <p class="text-3xl font-display">12 Slots</p>
+          <div class="mt-2 flex items-center gap-1 text-[10px] opacity-40">
+            3 slots still available
+          </div>
+        </div>
+        <div class="glass-panel p-6 border-l-4 border-l-white/20">
+          <p class="text-xs font-bold opacity-50 uppercase tracking-widest mb-1">Active Turfs</p>
+          <p class="text-3xl font-display">04 / 05</p>
+          <div class="mt-2 flex items-center gap-1 text-[10px] text-red-400">
+            1 Turf under maintenance
+          </div>
+        </div>
+      </section>
+
+      <!-- Today's Schedule -->
+      <section class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+        <div class="xl:col-span-2 space-y-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-2xl tracking-widest">Today's Live Schedule</h3>
+            <button class="text-xs font-bold text-primary px-4 py-2 bg-primary/10 rounded-lg">MANAGE ALL SLOTS</button>
+          </div>
+
+          <div class="glass-panel overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="custom-table px-6">
+                <thead>
+                  <tr class="bg-transparent text-[10px] uppercase tracking-widest opacity-40">
+                    <th class="text-left py-4 px-6">Time Slot</th>
+                    <th class="text-left py-4 px-6">Venue / Turf</th>
+                    <th class="text-left py-4 px-6">Sport</th>
+                    <th class="text-left py-4 px-6">Status</th>
+                    <th class="text-right py-4 px-6">Payment</th>
+                  </tr>
+                </thead>
+                <tbody class="text-sm">
+                  <tr>
+                    <td class="py-4 px-6 font-bold">04:00 PM - 05:00 PM</td>
+                    <td class="py-4 px-6 text-primary">Aadukalam - Turf A</td>
+                    <td class="py-4 px-6"><span
+                        class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 text-[10px] font-bold">FOOTBALL</span>
+                    </td>
+                    <td class="py-4 px-6">
+                      <div class="flex items-center gap-2">
+                        <span class="status-pulse"></span> Ongoing
+                      </div>
+                    </td>
+                    <td class="py-4 px-6 text-right font-bold text-primary">$35.00</td>
+                  </tr>
+                  <tr>
+                    <td class="py-4 px-6 font-bold">05:00 PM - 06:00 PM</td>
+                    <td class="py-4 px-6 text-primary">Aadukalam - Turf A</td>
+                    <td class="py-4 px-6"><span
+                        class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 text-[10px] font-bold">FOOTBALL</span>
+                    </td>
+                    <td class="py-4 px-6"><span class="opacity-40">Confirmed</span></td>
+                    <td class="py-4 px-6 text-right font-bold text-primary">$35.00</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Booking Insights -->
+        <div class="space-y-6">
+          <h3 class="font-display text-2xl tracking-widest">Performance Insights</h3>
+          <div class="glass-panel p-6 space-y-6">
+            <div>
+              <div class="flex justify-between text-xs mb-2">
+                <span class="opacity-60">Peak Hours (6PM - 10PM)</span>
+                <span class="text-primary font-bold">92% Occupancy</span>
+              </div>
+              <div class="h-2 w-full bg-white/5 rounded-full overflow-hidden">
+                <div class="h-full bg-primary w-[92%]"></div>
+              </div>
+            </div>
+            <div class="pt-4 border-t border-white/5">
+              <p class="text-xs font-bold mb-4">Popular Turfs</p>
+              <div class="space-y-3">
+                <div class="flex items-center justify-between text-sm">
+                  <span class="opacity-60">Aadukalam Main Arena</span>
+                  <span class="font-bold text-primary">142 bookings</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Turf Management Section -->
+      <section class="space-y-6">
+        <div class="flex items-center justify-between">
+          <h3 class="font-display text-2xl tracking-widest uppercase">Venue Management</h3>
+          <button
+            class="bg-primary text-bg font-bold px-6 py-2 rounded-lg flex items-center gap-2 hover:scale-105 transition-transform">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19" />
+              <line x1="5" y1="12" x2="19" y2="12" />
+            </svg>
+            ADD NEW TURF
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div class="glass-panel group overflow-hidden border-b-4 border-b-primary">
+            <div class="h-44 bg-surface-light relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-t from-bg to-transparent opacity-60"></div>
+              <div class="absolute top-4 left-4">
+                <span class="px-2 py-1 rounded bg-primary text-bg font-bold text-[10px] tracking-widest">ACTIVE</span>
+              </div>
+              <div class="absolute bottom-4 left-4">
+                <h4 class="font-bold text-lg leading-none">Aadukalam Arena - A</h4>
+                <p class="text-xs opacity-60">Professional Grade Synthetic Turf</p>
+              </div>
+            </div>
+            <div class="p-5 space-y-4">
+              <div class="flex items-center justify-between text-sm">
+                <span class="opacity-50">Base Price</span>
+                <span class="font-bold text-primary">$35/hr</span>
+              </div>
+              <div class="flex gap-2 pt-2">
+                <button class="flex-1 py-2 glass-panel text-xs font-bold hover:bg-white/5">EDIT DETAILS</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reviews and Announcements -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Recent Reviews -->
+        <div class="space-y-6">
+          <h3 class="font-display text-xl tracking-widest uppercase">Recent Player Feedback</h3>
+          <div class="glass-panel p-6 space-y-6">
+            <div class="flex gap-4">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+                class="w-10 h-10 rounded-full bg-surface-light" alt="">
+              <div class="flex-1">
+                <div class="flex justify-between items-start mb-1">
+                  <h5 class="font-bold text-sm">Sarah Jenkins</h5>
+                  <div class="flex items-center text-yellow-500">
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20">
+                      <path
+                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <span class="text-[10px] font-bold ml-1">5.0</span>
+                  </div>
+                </div>
+                <p class="text-xs opacity-60 leading-relaxed">The lighting at Aadukalam is incredible for night games.
+                  Turf quality is world-class!</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Marcus"
+                class="w-10 h-10 rounded-full bg-surface-light" alt="">
+              <div class="flex-1">
+                <div class="flex justify-between items-start mb-1">
+                  <h5 class="font-bold text-sm">Marcus Thorne</h5>
+                  <div class="flex items-center text-yellow-500">
+                    <svg width="12" height="12" fill="currentColor" viewBox="0 0 20 20">
+                      <path
+                        d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <span class="text-[10px] font-bold ml-1">4.0</span>
+                  </div>
+                </div>
+                <p class="text-xs opacity-60 leading-relaxed">Great experience, but the parking was a bit crowded during
+                  the weekend tournament.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Announcements (Moved here as requested) -->
+        <div class="space-y-6">
+          <h3 class="font-display text-xl tracking-widest uppercase">Announcements</h3>
+
+          <!-- System Update Card -->
+          <div class="glass-panel p-6 bg-gradient-to-br from-primary/10 to-transparent border-l-2 border-primary">
+            <div class="flex items-start gap-4">
+              <div class="p-3 rounded-xl bg-primary/20 text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0" />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h4 class="font-bold text-primary mb-1 text-sm uppercase">System Update: Version 3.1</h4>
+                <p class="text-xs opacity-70 leading-relaxed mb-4">We have optimized the booking flow for recurring
+                  sessions. You can now set up bulk slots for academies!</p>
+                <button
+                  class="text-[10px] font-bold uppercase tracking-widest bg-primary text-bg px-4 py-2 rounded hover:opacity-90 transition-all">Read
+                  Patch Notes</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tournament Request Card -->
+          <div class="glass-panel p-6 border-dashed border-white/20 hover:border-accent transition-colors">
+            <div class="flex items-center gap-4">
+              <div class="p-3 rounded-xl bg-accent/10 text-accent">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20" />
+                  <path d="m17 5-5-3-5 3" />
+                  <path d="m17 19-5 3-5-3" />
+                  <path d="M2 12h20" />
+                  <path d="m5 7-3 5 3 5" />
+                  <path d="m19 7 3 5-3 5" />
+                </svg>
+              </div>
+              <div class="flex-1">
+                <h4 class="text-sm font-bold">Tournament Request</h4>
+                <p class="text-[10px] text-accent font-bold uppercase tracking-wider">Sports Authority of City</p>
+                <p class="text-xs mt-1 opacity-60">Proposal to host 5v5 Regional Finals on Aug 20.</p>
+              </div>
+              <button
+                class="text-xs font-bold text-accent border border-accent/20 px-4 py-2 rounded-lg hover:bg-accent/10">REVIEW</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-auto p-10 border-t border-white/5 text-center lg:text-left">
+      <div
+        class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6 opacity-40 text-xs">
+        <p>© 2026 Sports Arena - Owner Portal. Built for Champions.</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-primary transition-colors">Help Center</a>
+          <a href="#" class="hover:text-primary transition-colors">Support</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Aadukalam Owner Dashboard Initialized');
+    });
+  </script>
+</body>
+
+</html>

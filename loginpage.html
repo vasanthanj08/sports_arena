@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sports Arena - Login &amp; Register</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    
+    :root {
+      --bg: #0B1120;
+      --surface: #141E33;
+      --text: #E8ECF4;
+      --primary: #00E676;
+      --secondary: #1B5E20;
+    }
+
+    html, body { 
+      margin: 0; 
+      padding: 0; 
+      height: 100%; 
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .font-display { font-family: 'Bebas Neue', sans-serif; }
+    .font-body { font-family: 'DM Sans', sans-serif; }
+
+    /* Scrollable container */
+    #app-wrapper {
+      height: 100%;
+      width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Animated orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.12;
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--primary); top: -10%; left: -10%; animation-delay: 0s; }
+    .orb-2 { width: 400px; height: 400px; background: var(--primary); bottom: 30%; right: -5%; animation-delay: -4s; }
+    .orb-3 { width: 300px; height: 300px; background: var(--secondary); top: 50%; left: 50%; animation-delay: -2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    .field-lines {
+      position: fixed;
+      inset: 0;
+      opacity: 0.02;
+      background:
+        repeating-linear-gradient(90deg, transparent, transparent 80px, var(--primary) 80px, var(--primary) 81px),
+        repeating-linear-gradient(0deg, transparent, transparent 60px, var(--primary) 60px, var(--primary) 61px);
+      pointer-events: none;
+    }
+
+    /* Reveal animations */
+    .reveal { 
+      opacity: 0; 
+      transform: translateY(30px); 
+      animation: revealUp 0.8s ease forwards; 
+    }
+    .reveal-d1 { animation-delay: 0.1s; }
+    .reveal-d2 { animation-delay: 0.25s; }
+    .reveal-d3 { animation-delay: 0.4s; }
+    .reveal-d4 { animation-delay: 0.55s; }
+    .reveal-d5 { animation-delay: 0.7s; }
+
+    @keyframes revealUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo pulse */
+    .logo-pulse {
+      position: absolute;
+      inset: -8px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      animation: pulse-ring 2.5s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(1); opacity: 0.6; }
+      100% { transform: scale(1.4); opacity: 0; }
+    }
+
+    /* Section styling */
+    .auth-section {
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .auth-container {
+      background: rgba(20, 30, 51, 0.85);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(0, 230, 118, 0.15);
+      border-radius: 25px;
+      padding: 3rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .auth-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 3px;
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    .auth-subtitle {
+      text-align: center;
+      color: rgba(232, 236, 244, 0.6);
+      font-size: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Form styling */
+    .form-group {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 0.75rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 0.95rem 1.25rem;
+      background: rgba(11, 17, 32, 0.7);
+      border: 1.5px solid rgba(0, 230, 118, 0.2);
+      border-radius: 12px;
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: rgba(11, 17, 32, 0.9);
+      box-shadow: 0 0 20px rgba(0, 230, 118, 0.25);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(232, 236, 244, 0.35);
+    }
+
+    .form-group select {
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2300E676' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+    }
+
+    /* Button styling */
+    .btn-primary {
+      width: 100%;
+      padding: 1rem;
+      background: var(--primary);
+      color: var(--bg);
+      border: none;
+      border-radius: 12px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(0, 230, 118, 0.4);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    /* Toggle link */
+    .auth-toggle {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: rgba(232, 236, 244, 0.7);
+    }
+
+    .auth-toggle button {
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 700;
+      text-decoration: underline;
+      padding: 0;
+      margin-left: 0.5rem;
+      transition: all 0.2s ease;
+      font-size: 0.9rem;
+    }
+
+    .auth-toggle button:hover {
+      opacity: 0.8;
+      text-decoration-thickness: 2px;
+    }
+
+    /* Divider */
+    .form-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 2rem 0;
+      color: rgba(232, 236, 244, 0.3);
+      font-size: 0.85rem;
+    }
+
+    .form-divider::before,
+    .form-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: rgba(0, 230, 118, 0.1);
+    }
+
+    /* Header */
+    header {
+      position: relative;
+      z-index: 20;
+      background: rgba(11, 17, 32, 0.5);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0, 230, 118, 0.08);
+      padding: 1.25rem 0;
+      position: sticky;
+      top: 0;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-icon {
+      position: relative;
+      width: 48px;
+      height: 48px;
+    }
+
+    .logo-text {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .logo-text-main {
+      color: var(--text);
+    }
+
+    .logo-text-accent {
+      color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      padding: 3rem 1.5rem;
+      border-top: 1px solid rgba(0, 230, 118, 0.08);
+      text-align: center;
+      background: rgba(11, 17, 32, 0.3);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+    }
+
+    .footer-text {
+      font-size: 0.85rem;
+      color: rgba(232, 236, 244, 0.35);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 230, 118, 0.3);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 230, 118, 0.5);
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .auth-container {
+        padding: 2rem 1.5rem;
+      }
+
+      .auth-title {
+        font-size: 2rem;
+        letter-spacing: 2px;
+      }
+
+      .auth-section {
+        padding: 3rem 1rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="font-body"><!-- Background effects -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+  <div class="field-lines"></div><!-- Header -->
+  <header>
+   <div class="nav-container">
+    <div class="logo reveal reveal-d1">
+     <div class="logo-icon">
+      <div class="logo-pulse"></div>
+      <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" /> <rect x="8" y="12" width="32" height="24" rx="3" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" /> <line x1="24" y1="12" x2="24" y2="36" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" /> <circle cx="24" cy="24" r="5" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" /> <circle cx="24" cy="24" r="2.5" fill="var(--primary)" /> <text x="10" y="46" font-family="'Bebas Neue', sans-serif" font-size="6" fill="var(--primary)" opacity="0.5">
+        SA
+       </text>
+      </svg>
+     </div>
+     <div><span class="logo-text"><span class="logo-text-main">SPORTS</span><span class="logo-text-accent"> ARENA</span></span>
+     </div>
+    </div>
+   </div>
+  </header><!-- Main scrollable content -->
+  <div id="app-wrapper"><!-- Login Section -->
+   <section class="auth-section reveal reveal-d2">
+    <div class="auth-container">
+     <h2 id="login-title" class="auth-title">LOGIN</h2>
+     <p class="auth-subtitle">Welcome back to the arena</p>
+     <form id="login-form">
+      <div class="form-group"><label for="login-email">Email Address</label> <input type="email" id="login-email" placeholder="Enter your email" required>
+      </div>
+      <div class="form-group"><label for="login-password">Password</label> <input type="password" id="login-password" placeholder="Enter your password" required>
+      </div><button type="submit" class="btn-primary">SIGN IN</button>
+     </form>
+     <div class="form-divider">
+      OR
+     </div><button type="button" class="btn-primary" style="background: rgba(0, 230, 118, 0.15); color: var(--primary); border: 1.5px solid var(--primary);"> CONTINUE WITH GOOGLE </button>
+     <div class="auth-toggle"><span>New to Sports Arena?</span> <button type="button" id="to-register">Register Now</button>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer>
+    <div class="footer-content">
+     <div class="footer-logo">
+      <svg width="20" height="20" viewbox="0 0 48 48" fill="none"><rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" /> <circle cx="24" cy="24" r="2.5" fill="var(--primary)" />
+      </svg><span>SPORTS <span style="color: var(--primary);">ARENA</span></span>
+     </div>
+     <p id="footer-text" class="footer-text">© 2025 Sports Arena. All rights reserved. Game on. 🏆</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#0B1120',
+      surface_color: '#141E33',
+      text_color: '#E8ECF4',
+      primary_color: '#00E676',
+      secondary_color: '#1B5E20',
+      font_family: 'Bebas Neue',
+      font_size: 16,
+      login_title: 'LOGIN',
+      footer_text: '© 2025 Sports Arena. All rights reserved. Game on. 🏆'
+    };
+
+    // Element SDK Init
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange: async (config) => {
+        const root = document.documentElement;
+        root.style.setProperty('--bg', config.background_color || defaultConfig.background_color);
+        root.style.setProperty('--surface', config.surface_color || defaultConfig.surface_color);
+        root.style.setProperty('--text', config.text_color || defaultConfig.text_color);
+        root.style.setProperty('--primary', config.primary_color || defaultConfig.primary_color);
+        root.style.setProperty('--secondary', config.secondary_color || defaultConfig.secondary_color);
+
+        document.getElementById('login-title').textContent = config.login_title || defaultConfig.login_title;
+        document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
+      },
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
+        }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['login_title', config.login_title || defaultConfig.login_title],
+        ['footer_text', config.footer_text || defaultConfig.footer_text]
+      ])
+    });
+
+    // Form submission
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value;
+      const password = document.getElementById('login-password').value;
+      console.log('Login:', { email, password });
+      alert('Login form ready! Connect to your backend for authentication.');
+      document.getElementById('login-form').reset();
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cb42270466b7e93',t:'MTc3MDY0ODE1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

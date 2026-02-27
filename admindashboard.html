@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #141E33;
+      --surface-light: #1E293B;
+      --text: #E8ECF4;
+      --primary: #00E676;
+      --accent: #0EA5E9;
+      --warning: #F59E0B;
+      --danger: #EF4444;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .glass-panel {
+      background: rgba(20, 30, 51, 0.8);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+    }
+
+    .nav-link {
+      transition: all 0.2s ease;
+      color: rgba(248, 250, 260, 0.5);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(0, 230, 118, 0.08);
+    }
+
+    .admin-gradient {
+      background: linear-gradient(135deg, rgba(0, 230, 118, 0.1) 0%, rgba(14, 165, 233, 0.1) 100%);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .pulse-warning {
+      animation: pulse-red 2s infinite;
+    }
+
+    @keyframes pulse-red {
+      0% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+      }
+
+      70% {
+        box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+      }
+
+      100% {
+        box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+      }
+    }
+  </style>
+</head>
+
+<body class="h-full">
+
+  <!-- Sidebar -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#030712] border-r border-white/5 z-50 hidden lg:flex flex-col">
+    <div class="p-8">
+      <div class="flex items-center gap-3 mb-1">
+        <div class="w-10 h-10 bg-primary/20 rounded-xl flex items-center justify-center border border-primary/30">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2.5">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-display tracking-[0.2em] text-2xl block leading-none">CORE <span
+              class="text-primary">ADMIN</span></span>
+          <span class="text-[9px] uppercase tracking-widest opacity-40">Sports Arena System</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="flex-1 px-4 space-y-1 custom-scrollbar overflow-y-auto">
+      <p class="px-4 text-[10px] uppercase tracking-[0.2em] text-white/20 mb-2 mt-4">Overview</p>
+      <a href="#" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-xl font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <polyline points="9 22 9 12 15 12 15 22" />
+        </svg>
+        Dashboard
+      </a>
+
+      <p class="px-4 text-[10px] uppercase tracking-[0.2em] text-white/20 mb-2 mt-6">Entities</p>
+      <a href="#" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+        Users Management
+      </a>
+      <a href="#" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+          <path d="M9 22V12h6v10" />
+        </svg>
+        Turf Owners
+      </a>
+      <a href="#" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2" />
+          <path d="M3 9h18" />
+          <path d="M9 21V9" />
+        </svg>
+        Turf Listings
+      </a>
+
+      <p class="px-4 text-[10px] uppercase tracking-[0.2em] text-white/20 mb-2 mt-6">Operations</p>
+      <a href="#" class="nav-link flex items-center justify-between px-4 py-3 rounded-xl font-medium">
+        <div class="flex items-center gap-3">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" />
+            <path d="M16 2v4" />
+            <path d="M8 2v4" />
+            <path d="M3 10h18" />
+          </svg>
+          Bookings
+        </div>
+        <span class="bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold">12 New</span>
+      </a>
+      <a href="#" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>
+        Payments
+      </a>
+
+      <p class="px-4 text-[10px] uppercase tracking-[0.2em] text-white/20 mb-2 mt-6">System</p>
+      <a href="#" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+          <path d="M22 12A10 10 0 0 0 12 2v10z" />
+        </svg>
+        Analytics
+      </a>
+      <a href="#" class="nav-link flex items-center gap-3 px-4 py-3 rounded-xl font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        System Settings
+      </a>
+    </nav>
+
+    <div class="p-6 mt-auto border-t border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-accent flex items-center justify-center font-bold text-xs">SA</div>
+        <div>
+          <p class="text-xs font-bold">Super Admin</p>
+          <p class="text-[10px] opacity-40">System Root</p>
+        </div>
+        <button class="ml-auto opacity-40 hover:opacity-100">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="lg:ml-64 flex flex-col min-h-screen">
+
+    <!-- Top Nav -->
+    <header
+      class="h-16 border-b border-white/5 bg-bg/50 backdrop-blur-xl sticky top-0 z-40 px-6 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <button class="lg:hidden p-2 text-white/60"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg></button>
+        <h1 class="text-sm font-bold opacity-60 uppercase tracking-widest">Platform Command Center</h1>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <div class="hidden md:flex items-center gap-2 bg-white/5 rounded-lg px-3 py-1.5 border border-white/5">
+          <div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+          <span class="text-[10px] font-bold opacity-60 uppercase">System Status: Optimal</span>
+        </div>
+
+        <button class="relative p-2 text-white/60 hover:text-white transition-colors">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span class="absolute top-2 right-2 w-2 h-2 bg-danger rounded-full pulse-warning"></span>
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 lg:p-10 space-y-10 max-w-[1600px] mx-auto w-full">
+
+      <!-- Key Stats -->
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="glass-panel p-6 border-b-2 border-b-primary/50 admin-gradient">
+          <p class="text-[10px] font-bold opacity-40 uppercase tracking-widest mb-1">Total Users</p>
+          <p class="text-3xl font-display leading-none">24,502</p>
+          <p class="text-[10px] text-primary mt-2">+120 today</p>
+        </div>
+        <div class="glass-panel p-6 border-b-2 border-b-accent/50">
+          <p class="text-[10px] font-bold opacity-40 uppercase tracking-widest mb-1">Turf Owners</p>
+          <p class="text-3xl font-display leading-none">842</p>
+          <p class="text-[10px] text-accent mt-2">15 pending approval</p>
+        </div>
+        <div class="glass-panel p-6 border-b-2 border-b-white/20">
+          <p class="text-[10px] font-bold opacity-40 uppercase tracking-widest mb-1">Active Turfs</p>
+          <p class="text-3xl font-display leading-none">1,215</p>
+          <p class="text-[10px] opacity-40 mt-2">In 42 cities</p>
+        </div>
+        <div class="glass-panel p-6 border-b-2 border-b-warning/50">
+          <p class="text-[10px] font-bold opacity-40 uppercase tracking-widest mb-1">Daily Bookings</p>
+          <p class="text-3xl font-display leading-none">3,450</p>
+          <p class="text-[10px] text-warning mt-2">Peak hour active</p>
+        </div>
+        <div class="glass-panel p-6 border-b-2 border-b-primary/50">
+          <p class="text-[10px] font-bold opacity-40 uppercase tracking-widest mb-1">Total Revenue</p>
+          <p class="text-3xl font-display leading-none">$1.2M</p>
+          <p class="text-[10px] text-primary mt-2">↑ 8% this month</p>
+        </div>
+      </section>
+
+      <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+
+        <!-- Verification Queue -->
+        <div class="xl:col-span-2 space-y-6">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display text-2xl tracking-widest uppercase italic">Turf Approval Queue</h3>
+            <span class="text-[10px] font-bold bg-warning/20 text-warning px-3 py-1 rounded-full uppercase">Action
+              Required</span>
+          </div>
+
+          <div class="glass-panel overflow-hidden border border-white/5">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-sm">
+                <thead>
+                  <tr class="bg-white/5 border-b border-white/5">
+                    <th class="py-4 px-6 font-bold uppercase tracking-widest text-[10px] opacity-40">Owner Name</th>
+                    <th class="py-4 px-6 font-bold uppercase tracking-widest text-[10px] opacity-40">Turf Identity</th>
+                    <th class="py-4 px-6 font-bold uppercase tracking-widest text-[10px] opacity-40">Location</th>
+                    <th class="py-4 px-6 font-bold uppercase tracking-widest text-[10px] opacity-40">Submission</th>
+                    <th class="py-4 px-6 text-right font-bold uppercase tracking-widest text-[10px] opacity-40">Actions
+                    </th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-white/5">
+                  <tr class="hover:bg-white/[0.02] transition-colors">
+                    <td class="py-4 px-6">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded bg-surface-light border border-white/10"></div>
+                        <span class="font-bold">Rajesh Kumar</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-6">Elite Football Turf</td>
+                    <td class="py-4 px-6 opacity-60 text-xs">Bangalore, IN</td>
+                    <td class="py-4 px-6 opacity-60 text-xs">2 hours ago</td>
+                    <td class="py-4 px-6 text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-bg transition-all">✓</button>
+                        <button
+                          class="w-8 h-8 rounded bg-danger/10 text-danger flex items-center justify-center hover:bg-danger hover:text-white transition-all">✕</button>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr class="hover:bg-white/[0.02] transition-colors">
+                    <td class="py-4 px-6">
+                      <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded bg-surface-light border border-white/10"></div>
+                        <span class="font-bold">Aadukalam Sports</span>
+                      </div>
+                    </td>
+                    <td class="py-4 px-6">Chennai Multi-Sport</td>
+                    <td class="py-4 px-6 opacity-60 text-xs">Chennai, IN</td>
+                    <td class="py-4 px-6 opacity-60 text-xs">5 hours ago</td>
+                    <td class="py-4 px-6 text-right">
+                      <div class="flex items-center justify-end gap-2">
+                        <button
+                          class="w-8 h-8 rounded bg-primary/10 text-primary flex items-center justify-center hover:bg-primary hover:text-bg transition-all">✓</button>
+                        <button
+                          class="w-8 h-8 rounded bg-danger/10 text-danger flex items-center justify-center hover:bg-danger hover:text-white transition-all">✕</button>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="p-4 bg-white/5 border-t border-white/5 text-center">
+              <button class="text-[10px] font-bold text-primary uppercase tracking-widest hover:underline">View All
+                Requests (15)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- System Activity -->
+        <div class="space-y-6">
+          <h3 class="font-display text-2xl tracking-widest uppercase italic">Live System Feed</h3>
+          <div class="glass-panel p-6 space-y-6 h-[400px] overflow-y-auto custom-scrollbar">
+            <div class="flex gap-4 relative">
+              <div class="absolute left-4 top-10 bottom-0 w-[1px] bg-white/5"></div>
+              <div
+                class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary z-10 shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold">New User Registration</p>
+                <p class="text-[10px] opacity-40 mt-1">user_7721 (Chennai) just joined.</p>
+                <p class="text-[9px] text-primary/60 mt-2 font-mono">JUST NOW</p>
+              </div>
+            </div>
+            <div class="flex gap-4 relative">
+              <div class="absolute left-4 top-10 bottom-0 w-[1px] bg-white/5"></div>
+              <div class="w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center text-accent z-10 shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <rect x="1" y="4" width="22" height="16" rx="2" />
+                  <path d="M1 10h22" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold">Payment Processed</p>
+                <p class="text-[10px] opacity-40 mt-1">Transaction #TX9921 for $120.00 successful.</p>
+                <p class="text-[9px] opacity-40 mt-2 font-mono">2 MINS AGO</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <div class="w-8 h-8 rounded-full bg-danger/20 flex items-center justify-center text-danger z-10 shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-danger">Dispute Reported</p>
+                <p class="text-[10px] opacity-40 mt-1">User "j_doe" reported a booking conflict at Turf A.</p>
+                <p class="text-[9px] opacity-40 mt-2 font-mono">15 MINS AGO</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financials & Analytics Preview -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div class="glass-panel p-8 space-y-6 border border-primary/10">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="font-display text-xl tracking-widest uppercase">Revenue Analytics</h3>
+              <p class="text-xs opacity-40">Monthly performance comparison</p>
+            </div>
+            <select class="bg-white/5 text-[10px] font-bold px-3 py-1.5 rounded-lg border border-white/10 outline-none">
+              <option>Last 30 Days</option>
+              <option>Yearly</option>
+            </select>
+          </div>
+
+          <div class="h-48 flex items-end justify-between gap-2 px-2">
+            <div class="flex-1 bg-white/5 rounded-t-sm h-[30%] relative group">
+              <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] opacity-0 group-hover:opacity-100">$42k
+              </div>
+            </div>
+            <div class="flex-1 bg-white/5 rounded-t-sm h-[45%] relative group"></div>
+            <div class="flex-1 bg-white/5 rounded-t-sm h-[60%] relative group"></div>
+            <div class="flex-1 bg-primary/40 rounded-t-sm h-[85%] relative group">
+              <div class="absolute -top-6 left-1/2 -translate-x-1/2 text-[9px] font-bold text-primary">$110k</div>
+            </div>
+            <div class="flex-1 bg-white/5 rounded-t-sm h-[50%] relative group"></div>
+            <div class="flex-1 bg-white/5 rounded-t-sm h-[40%] relative group"></div>
+            <div class="flex-1 bg-white/5 rounded-t-sm h-[75%] relative group"></div>
+          </div>
+          <div class="flex justify-between text-[10px] opacity-40 font-bold px-1">
+            <span>WK 1</span><span>WK 2</span><span>WK 3</span><span>WK 4</span><span>WK 5</span><span>WK
+              6</span><span>WK 7</span>
+          </div>
+        </div>
+
+        <div class="space-y-6">
+          <h3 class="font-display text-xl tracking-widest uppercase">Platform Moderation</h3>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-panel p-5 bg-danger/5 border-danger/20">
+              <h4 class="text-xs font-bold text-danger mb-1">Reports Open</h4>
+              <p class="text-3xl font-display">24</p>
+              <button
+                class="mt-4 text-[9px] font-bold uppercase border-b border-danger/40 text-danger hover:border-danger transition-all">Process
+                Now</button>
+            </div>
+            <div class="glass-panel p-5 bg-primary/5 border-primary/20">
+              <h4 class="text-xs font-bold text-primary mb-1">Turf Uptime</h4>
+              <p class="text-3xl font-display">99.8%</p>
+              <button
+                class="mt-4 text-[9px] font-bold uppercase border-b border-primary/40 text-primary hover:border-primary transition-all">System
+                Health</button>
+            </div>
+          </div>
+
+          <div class="glass-panel p-6 bg-accent/5 border-accent/20">
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center text-accent">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold">Audit Log Encryption</h4>
+                <p class="text-xs opacity-50 mt-1">All administrative actions are currently being logged and hashed for
+                  security compliance.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-10 border-t border-white/5 opacity-40 text-[10px] text-center uppercase tracking-[0.3em]">
+      Sports Arena Global Admin • Security Protocol v4.0.2 • build_8812
+    </footer>
+  </div>
+
+  <script>
+    // System monitoring simulation
+    console.log("Admin Dashboard Secured. Monitoring system health...");
+  </script>
+</body>
+
+</html>

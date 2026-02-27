@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Turfs | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #141E33;
+      --surface-light: #1E293B;
+      --text: #E8ECF4;
+      --primary: #00E676;
+      --secondary: #1B5E20;
+      --accent: #3B82F6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .glass-panel {
+      background: rgba(20, 30, 51, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+    }
+
+    .nav-link {
+      transition: all 0.2s ease;
+      color: rgba(232, 236, 244, 0.6);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(0, 230, 118, 0.1);
+    }
+
+    .field-lines {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px), repeating-linear-gradient(0deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-light);
+      border-radius: 10px
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary)
+    }
+
+    .turf-card {
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .turf-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0, 230, 118, 0.25);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+  </style>
+</head>
+
+<body class="h-full">
+  <div class="field-lines"></div>
+
+  <!-- Sidebar (Owner) -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#080D1A] border-r border-white/5 z-50 hidden lg:flex flex-col">
+    <div class="p-8 flex items-center gap-3">
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+        <rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)"
+          stroke-width="2" />
+        <circle cx="24" cy="24" r="3" fill="var(--primary)" />
+      </svg>
+      <span class="font-display tracking-widest text-xl">SPORTS <span style="color:var(--primary)">ARENA</span></span>
+    </div>
+    <nav class="flex-1 px-4 space-y-1">
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-4">Management</p>
+      <a href="turfowner.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>Dashboard</a>
+      <a href="myturfs.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M3 3v18h18" />
+          <path d="M18 17V9" />
+          <path d="M13 17V5" />
+          <path d="M8 17v-3" />
+        </svg>My Turfs</a>
+      <a href="booking.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>Bookings</a>
+      <a href="slotmanagement.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>Slot Management</a>
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-6">Finance</p>
+      <a href="earnings.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>Earnings</a>
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-6">Feedback</p>
+      <a href="reviews.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>Reviews</a>
+    </nav>
+    <div class="p-6 mt-auto border-t border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">OP
+        </div>
+        <div>
+          <p class="text-xs font-bold">Turf Owner</p>
+          <p class="text-[10px] opacity-40">Pro Account</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="lg:ml-64 flex flex-col min-h-screen">
+    <header
+      class="sticky top-0 z-40 bg-[#0B1120]/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-2xl tracking-widest">MY <span class="text-primary">TURFS</span></h2>
+        <p class="text-xs opacity-50">Manage all your registered sports venues</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <button
+          class="bg-primary text-[#0B1120] font-bold px-5 py-2.5 rounded-xl text-xs uppercase tracking-widest hover:shadow-[0_0_20px_rgba(0,230,118,0.3)] transition-all flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="3">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Add New Turf
+        </button>
+      </div>
+    </header>
+
+    <main class="p-6 lg:p-10 max-w-[1600px] mx-auto w-full space-y-8">
+
+      <!-- Summary Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-panel p-5">
+          <p class="text-[10px] uppercase opacity-40 mb-1">Total Turfs</p>
+          <p class="text-3xl font-display text-primary">3</p>
+        </div>
+        <div class="glass-panel p-5">
+          <p class="text-[10px] uppercase opacity-40 mb-1">Active</p>
+          <p class="text-3xl font-display">2</p>
+        </div>
+        <div class="glass-panel p-5">
+          <p class="text-[10px] uppercase opacity-40 mb-1">Under Maintenance</p>
+          <p class="text-3xl font-display text-yellow-400">1</p>
+        </div>
+        <div class="glass-panel p-5">
+          <p class="text-[10px] uppercase opacity-40 mb-1">Avg Rating</p>
+          <p class="text-3xl font-display text-primary">4.7 ⭐</p>
+        </div>
+      </div>
+
+      <!-- Turf Cards -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+
+        <!-- Turf Card 1 -->
+        <div class="turf-card glass-panel relative overflow-hidden">
+          <div class="h-40 bg-gradient-to-br from-secondary to-[#052e16] relative">
+            <div class="absolute inset-0"
+              style="background:repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(0,230,118,0.05) 20px,rgba(0,230,118,0.05) 21px),repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(0,230,118,0.05) 20px,rgba(0,230,118,0.05) 21px)">
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                stroke="rgba(255,255,255,0.1)" stroke-width="1">
+                <circle cx="12" cy="12" r="10" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            </div>
+            <div
+              class="absolute top-3 right-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
+              <div class="status-dot bg-primary animate-pulse"></div>
+              <span class="text-[9px] font-bold uppercase text-primary">Active</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-display text-2xl tracking-wide">Main Turf</h3>
+              <div class="flex items-center gap-1 text-xs font-bold text-yellow-500">⭐ 4.8</div>
+            </div>
+            <p class="text-[10px] opacity-40 mb-4">Anna Nagar, Chennai • Football</p>
+            <div class="grid grid-cols-3 gap-3 text-center mb-4">
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Bookings</p>
+                <p class="font-bold text-sm">248</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Rate/hr</p>
+                <p class="font-bold text-sm text-primary">$75</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Capacity</p>
+                <p class="font-bold text-sm">22</p>
+              </div>
+            </div>
+            <div class="flex gap-3 pt-4 border-t border-white/5">
+              <a href="slotmanagement.html"
+                class="flex-1 text-center py-2 bg-primary/10 text-primary rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-primary/20 transition-all">Manage
+                Slots</a>
+              <button
+                class="px-4 py-2 bg-white/5 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition-all">Edit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turf Card 2 -->
+        <div class="turf-card glass-panel relative overflow-hidden">
+          <div class="h-40 bg-gradient-to-br from-accent/30 to-blue-900/30 relative">
+            <div class="absolute inset-0"
+              style="background:repeating-linear-gradient(0deg,transparent,transparent 20px,rgba(59,130,246,0.05) 20px,rgba(59,130,246,0.05) 21px),repeating-linear-gradient(90deg,transparent,transparent 20px,rgba(59,130,246,0.05) 20px,rgba(59,130,246,0.05) 21px)">
+            </div>
+            <div
+              class="absolute top-3 right-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
+              <div class="status-dot bg-primary animate-pulse"></div>
+              <span class="text-[9px] font-bold uppercase text-primary">Active</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-display text-2xl tracking-wide">Box Cricket</h3>
+              <div class="flex items-center gap-1 text-xs font-bold text-yellow-500">⭐ 4.6</div>
+            </div>
+            <p class="text-[10px] opacity-40 mb-4">Anna Nagar, Chennai • Cricket</p>
+            <div class="grid grid-cols-3 gap-3 text-center mb-4">
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Bookings</p>
+                <p class="font-bold text-sm">142</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Rate/hr</p>
+                <p class="font-bold text-sm text-primary">$45</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Capacity</p>
+                <p class="font-bold text-sm">12</p>
+              </div>
+            </div>
+            <div class="flex gap-3 pt-4 border-t border-white/5">
+              <a href="slotmanagement.html"
+                class="flex-1 text-center py-2 bg-primary/10 text-primary rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-primary/20 transition-all">Manage
+                Slots</a>
+              <button
+                class="px-4 py-2 bg-white/5 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition-all">Edit</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turf Card 3 - Maintenance -->
+        <div class="turf-card glass-panel relative overflow-hidden opacity-70">
+          <div class="h-40 bg-gradient-to-br from-yellow-900/40 to-orange-900/20 relative">
+            <div
+              class="absolute top-3 right-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-3 py-1">
+              <div class="status-dot bg-yellow-400"></div>
+              <span class="text-[9px] font-bold uppercase text-yellow-400">Maintenance</span>
+            </div>
+            <div class="absolute inset-0 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none"
+                stroke="rgba(255,255,255,0.1)" stroke-width="1">
+                <path
+                  d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+              </svg>
+            </div>
+          </div>
+          <div class="p-6">
+            <div class="flex justify-between items-start mb-2">
+              <h3 class="font-display text-2xl tracking-wide">Tennis Court</h3>
+              <div class="flex items-center gap-1 text-xs font-bold text-yellow-500">⭐ 4.5</div>
+            </div>
+            <p class="text-[10px] opacity-40 mb-4">Anna Nagar, Chennai • Tennis</p>
+            <div class="grid grid-cols-3 gap-3 text-center mb-4">
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Bookings</p>
+                <p class="font-bold text-sm">92</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Rate/hr</p>
+                <p class="font-bold text-sm">$35</p>
+              </div>
+              <div class="bg-white/5 p-2 rounded-lg">
+                <p class="text-[10px] opacity-40">Capacity</p>
+                <p class="font-bold text-sm">4</p>
+              </div>
+            </div>
+            <div class="flex gap-3 pt-4 border-t border-white/5">
+              <button
+                class="flex-1 text-center py-2 bg-yellow-400/10 text-yellow-400 rounded-lg text-[10px] font-bold uppercase tracking-widest">Under
+                Maintenance</button>
+              <button
+                class="px-4 py-2 bg-white/5 rounded-lg text-[10px] font-bold uppercase tracking-widest hover:bg-white/10 transition-all">Edit</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <footer class="mt-auto p-10 border-t border-white/5">
+      <div
+        class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 opacity-40 text-xs">
+        <p>© 2026 Sports Arena. Owner Portal.</p>
+        <div class="flex gap-6"><a href="#" class="hover:text-primary">Support</a></div>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>

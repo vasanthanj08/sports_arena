@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore Venues | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Leaflet CSS for Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #141E33;
+      --surface-light: #1E293B;
+      --text: #E8ECF4;
+      --primary: #00E676;
+      --secondary: #1B5E20;
+      --accent: #3B82F6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+      overflow: hidden;
+      /* Prevent body scroll, use container scroll */
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .glass-panel {
+      background: rgba(20, 30, 51, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    #map {
+      height: 100%;
+      width: 100%;
+      z-index: 1;
+      filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
+
+    .venue-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+
+    .venue-card:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--primary);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: var(--surface-light);
+      border-radius: 10px;
+    }
+
+    .sport-chip {
+      transition: all 0.2s;
+    }
+
+    .sport-chip.active {
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    /* Map Marker Styling */
+    .leaflet-popup-content-wrapper {
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 12px;
+      border: 1px solid var(--primary);
+    }
+
+    .leaflet-popup-tip {
+      background: var(--primary);
+    }
+  </style>
+</head>
+
+<body class="h-full flex flex-col">
+
+  <!-- Navigation Header -->
+  <header class="h-16 shrink-0 glass-panel border-b border-white/5 flex items-center justify-between px-6 z-50">
+    <div class="flex items-center gap-8">
+      <a href="userdashboard.html" class="font-display tracking-widest text-2xl">SPORTS <span
+          class="text-primary">ARENA</span></a>
+      <div class="hidden md:flex items-center bg-white/5 rounded-full px-4 py-1.5 border border-white/10">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2" class="opacity-40 mr-2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" placeholder="Find a location..."
+          class="bg-transparent border-none outline-none text-sm w-64 placeholder:opacity-30">
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="mybookings.html" class="text-sm font-medium opacity-60 hover:opacity-100 transition-opacity">My
+        Bookings</a>
+      <div
+        class="h-8 w-8 rounded-full bg-primary/20 border border-primary/40 flex items-center justify-center font-bold text-xs text-primary">
+        JD</div>
+    </div>
+  </header>
+
+  <div class="flex flex-1 overflow-hidden">
+
+    <!-- Sidebar List -->
+    <aside class="w-full md:w-[400px] lg:w-[450px] flex flex-col glass-panel z-40 relative shadow-2xl">
+      <!-- Filters -->
+      <div class="p-4 border-b border-white/5">
+        <h2 class="text-xs uppercase tracking-[0.2em] font-bold opacity-40 mb-3">Filter by Sport</h2>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-2">
+          <button
+            class="sport-chip active whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-bold border border-white/10">All</button>
+          <button
+            class="sport-chip whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-bold border border-white/10 bg-white/5">Football</button>
+          <button
+            class="sport-chip whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-bold border border-white/10 bg-white/5">Cricket</button>
+          <button
+            class="sport-chip whitespace-nowrap px-4 py-1.5 rounded-full text-xs font-bold border border-white/10 bg-white/5">Badminton</button>
+        </div>
+      </div>
+
+      <!-- Results List -->
+      <div id="venue-list" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </aside>
+
+    <!-- Map Area -->
+    <main class="flex-1 relative bg-[#080D1A]">
+      <div id="map"></div>
+
+      <!-- Overlay controls -->
+      <div class="absolute bottom-6 right-6 z-50 flex flex-col gap-2">
+        <button onclick="locateUser()"
+          class="p-3 bg-surface rounded-xl border border-white/10 shadow-xl hover:text-primary transition-colors group">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+            class="group-active:scale-90 transition-transform">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <script>
+    // Mock Venue Data (Chennai Locations as Example)
+    const venues = [
+      {
+        id: 1,
+        name: "Aadukalam Arena - A",
+        address: "T. Nagar, Chennai",
+        lat: 13.0418,
+        lng: 80.2341,
+        price: 35,
+        rating: 4.8,
+        sport: "Football",
+        image: "https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=400"
+      },
+      {
+        id: 2,
+        name: "Power Six Cricket Nets",
+        address: "Anna Nagar, Chennai",
+        lat: 13.0850,
+        lng: 80.2101,
+        price: 25,
+        rating: 4.6,
+        sport: "Cricket",
+        image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=400"
+      },
+      {
+        id: 3,
+        name: "Smashers Badminton Club",
+        address: "Velachery, Chennai",
+        lat: 12.9815,
+        lng: 80.2180,
+        price: 15,
+        rating: 4.9,
+        sport: "Badminton",
+        image: "https://images.unsplash.com/photo-1626225967045-9410dd99fa70?q=80&w=400"
+      },
+      {
+        id: 4,
+        name: "United Turf Hub",
+        address: "Adyar, Chennai",
+        lat: 13.0033,
+        lng: 80.2550,
+        price: 40,
+        rating: 4.5,
+        sport: "Football",
+        image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=400"
+      }
+    ];
+
+    // Initialize Map
+    const map = L.map('map', {
+      zoomControl: false // Customizing zoom position later
+    }).setView([13.0418, 80.2341], 12);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    // Custom Marker Icon
+    const customIcon = L.divIcon({
+      className: 'custom-div-icon',
+      html: `<div style="background-color: #00E676; width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0B1120; box-shadow: 0 0 10px #00E676;"></div>`,
+      iconSize: [18, 18],
+      iconAnchor: [9, 9]
+    });
+
+    const markers = [];
+
+    // Render Venue Cards
+    function renderVenues() {
+      const listContainer = document.getElementById('venue-list');
+      listContainer.innerHTML = '';
+
+      venues.forEach(venue => {
+        // Create Card
+        const card = document.createElement('div');
+        card.className = "venue-card p-3 rounded-2xl border border-white/5 flex gap-4 bg-white/[0.02]";
+        card.innerHTML = `
+          <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0">
+            <img src="${venue.image}" class="w-full h-full object-cover" alt="${venue.name}">
+          </div>
+          <div class="flex-1 flex flex-col justify-between py-1">
+            <div>
+              <div class="flex justify-between items-start">
+                <h3 class="font-bold text-sm text-white">${venue.name}</h3>
+                <div class="flex items-center text-[10px] text-yellow-500 font-bold">
+                  <svg width="10" height="10" fill="currentColor" viewBox="0 0 20 20" class="mr-0.5"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                  ${venue.rating}
+                </div>
+              </div>
+              <p class="text-[11px] opacity-40 mt-0.5">${venue.address}</p>
+              <span class="text-[9px] px-1.5 py-0.5 bg-white/5 rounded mt-2 inline-block font-bold tracking-wider uppercase opacity-60">${venue.sport}</span>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <p class="text-primary font-bold text-sm">$${venue.price}<span class="text-[10px] opacity-40 font-normal">/hr</span></p>
+              <button class="px-3 py-1 bg-primary text-bg font-bold text-[10px] rounded-lg">BOOK</button>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => {
+          map.flyTo([venue.lat, venue.lng], 15);
+          markers.find(m => m.options.id === venue.id).openPopup();
+        });
+
+        listContainer.appendChild(card);
+
+        // Add Marker to Map
+        const marker = L.marker([venue.lat, venue.lng], {
+          icon: customIcon,
+          id: venue.id
+        }).addTo(map);
+
+        marker.bindPopup(`
+          <div style="font-family: 'DM Sans', sans-serif;">
+            <p style="font-weight: bold; margin-bottom: 4px;">${venue.name}</p>
+            <p style="font-size: 11px; opacity: 0.8;">${venue.sport} • $${venue.price}/hr</p>
+          </div>
+        `);
+
+        markers.push(marker);
+      });
+    }
+
+    function locateUser() {
+      map.locate({ setView: true, maxZoom: 16 });
+    }
+
+    map.on('locationfound', (e) => {
+      L.circle(e.latlng, e.accuracy / 2).addTo(map);
+      L.marker(e.latlng).addTo(map).bindPopup("You are here").openPopup();
+    });
+
+    // Initial Render
+    window.onload = () => {
+      renderVenues();
+    };
+
+    // Sport chip toggle interaction
+    document.querySelectorAll('.sport-chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelector('.sport-chip.active').classList.remove('active', 'bg-primary', 'text-bg');
+        document.querySelector('.sport-chip.active')?.classList.add('bg-white/5');
+
+        chip.classList.add('active');
+        chip.classList.remove('bg-white/5');
+      });
+    });
+  </script>
+</body>
+
+</html>

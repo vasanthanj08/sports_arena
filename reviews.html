@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en" class="h-full">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews | Sports Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0B1120;
+      --surface: #141E33;
+      --surface-light: #1E293B;
+      --text: #E8ECF4;
+      --primary: #00E676;
+      --secondary: #1B5E20;
+      --accent: #3B82F6;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .glass-panel {
+      background: rgba(20, 30, 51, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 1rem;
+    }
+
+    .nav-link {
+      transition: all 0.2s ease;
+      color: rgba(232, 236, 244, 0.6);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--primary);
+      background: rgba(0, 230, 118, 0.1);
+    }
+
+    .field-lines {
+      position: fixed;
+      inset: 0;
+      opacity: 0.03;
+      pointer-events: none;
+      background: repeating-linear-gradient(90deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px), repeating-linear-gradient(0deg, transparent, transparent 120px, var(--primary) 120px, var(--primary) 121px);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-light);
+      border-radius: 10px
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary)
+    }
+
+    .review-card {
+      transition: border-color 0.3s ease;
+    }
+
+    .review-card:hover {
+      border-color: rgba(0, 230, 118, 0.2);
+    }
+
+    .star {
+      color: #FFD700;
+    }
+  </style>
+</head>
+
+<body class="h-full">
+  <div class="field-lines"></div>
+
+  <!-- Sidebar (Owner) -->
+  <aside class="fixed left-0 top-0 h-full w-64 bg-[#080D1A] border-r border-white/5 z-50 hidden lg:flex flex-col">
+    <div class="p-8 flex items-center gap-3">
+      <svg width="32" height="32" viewBox="0 0 48 48" fill="none">
+        <rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)"
+          stroke-width="2" />
+        <circle cx="24" cy="24" r="3" fill="var(--primary)" />
+      </svg>
+      <span class="font-display tracking-widest text-xl">SPORTS <span style="color:var(--primary)">ARENA</span></span>
+    </div>
+    <nav class="flex-1 px-4 space-y-1">
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-4">Management</p>
+      <a href="turfowner.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+        </svg>Dashboard</a>
+      <a href="myturfs.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M3 3v18h18" />
+          <path d="M18 17V9" />
+          <path d="M13 17V5" />
+          <path d="M8 17v-3" />
+        </svg>My Turfs</a>
+      <a href="booking.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="2" />
+          <line x1="16" y1="2" x2="16" y2="6" />
+          <line x1="8" y1="2" x2="8" y2="6" />
+          <line x1="3" y1="10" x2="21" y2="10" />
+        </svg>Bookings</a>
+      <a href="slotmanagement.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10" />
+          <polyline points="12 6 12 12 16 14" />
+        </svg>Slot Management</a>
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-6">Finance</p>
+      <a href="earnings.html" class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <line x1="12" y1="1" x2="12" y2="23" />
+          <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+        </svg>Earnings</a>
+      <p class="px-4 text-[10px] uppercase tracking-widest text-white/30 mb-2 mt-6">Feedback</p>
+      <a href="reviews.html" class="nav-link active flex items-center gap-3 px-4 py-3 rounded-lg font-medium">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        </svg>Reviews</a>
+    </nav>
+    <div class="p-6 mt-auto border-t border-white/5">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded bg-primary/20 flex items-center justify-center text-primary font-bold text-xs">OP
+        </div>
+        <div>
+          <p class="text-xs font-bold">Turf Owner</p>
+          <p class="text-[10px] opacity-40">Pro Account</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="lg:ml-64 flex flex-col min-h-screen">
+    <header
+      class="sticky top-0 z-40 bg-[#0B1120]/80 backdrop-blur-md border-b border-white/5 px-6 py-4 flex items-center justify-between">
+      <div>
+        <h2 class="font-display text-2xl tracking-widest">CUSTOMER <span class="text-primary">REVIEWS</span></h2>
+        <p class="text-xs opacity-50">All player feedback across your venues</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <select
+          class="bg-surface border border-white/10 text-xs font-bold px-3 py-2 rounded-lg outline-none focus:border-primary">
+          <option>All Turfs</option>
+          <option>Main Turf</option>
+          <option>Box Cricket</option>
+          <option>Tennis Court</option>
+        </select>
+        <select
+          class="bg-surface border border-white/10 text-xs font-bold px-3 py-2 rounded-lg outline-none focus:border-primary">
+          <option>All Time</option>
+          <option>This Month</option>
+          <option>Last Month</option>
+        </select>
+      </div>
+    </header>
+
+    <main class="p-6 lg:p-10 max-w-[1600px] mx-auto w-full space-y-8">
+
+      <!-- Overview -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="glass-panel p-8 text-center flex flex-col items-center justify-center">
+          <p class="text-7xl font-display text-primary mb-2">4.8</p>
+          <div class="flex gap-1 text-2xl mb-3">⭐⭐⭐⭐<span class="opacity-40">⭐</span></div>
+          <p class="text-xs opacity-40">Based on 218 reviews</p>
+        </div>
+        <div class="lg:col-span-2 glass-panel p-8 space-y-3">
+          <h3 class="font-display text-xl tracking-widest mb-4">RATING BREAKDOWN</h3>
+          <div class="flex items-center gap-4">
+            <span class="text-xs w-4 font-bold text-primary">5</span>
+            <div class="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width:70%"></div>
+            </div>
+            <span class="text-xs opacity-40 w-8">153</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-xs w-4 font-bold">4</span>
+            <div class="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+              <div class="h-full bg-primary/60 rounded-full" style="width:20%"></div>
+            </div>
+            <span class="text-xs opacity-40 w-8">44</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-xs w-4 font-bold">3</span>
+            <div class="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+              <div class="h-full bg-yellow-400/60 rounded-full" style="width:6%"></div>
+            </div>
+            <span class="text-xs opacity-40 w-8">13</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-xs w-4 font-bold">2</span>
+            <div class="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+              <div class="h-full bg-red-400/60 rounded-full" style="width:2%"></div>
+            </div>
+            <span class="text-xs opacity-40 w-8">5</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span class="text-xs w-4 font-bold">1</span>
+            <div class="flex-1 h-2 bg-white/5 rounded-full overflow-hidden">
+              <div class="h-full bg-red-400/40 rounded-full" style="width:1%"></div>
+            </div>
+            <span class="text-xs opacity-40 w-8">3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review Cards -->
+      <div class="space-y-4">
+        <h3 class="font-display text-2xl tracking-widest">RECENT REVIEWS</h3>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="review-card glass-panel p-6 border border-white/5">
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/150?u=r1" class="w-10 h-10 rounded-full border border-white/10" alt="">
+                <div>
+                  <p class="font-bold text-sm">Rahul Kumar</p>
+                  <p class="text-[10px] opacity-40">Main Turf • Feb 11, 2026</p>
+                </div>
+              </div>
+              <div class="text-yellow-400 text-sm">★★★★★</div>
+            </div>
+            <p class="text-sm opacity-60 italic leading-relaxed">"Absolutely amazing turf! The field was perfectly
+              maintained and the lighting at night was excellent. Will definitely book again."</p>
+            <div class="mt-4 flex items-center gap-2">
+              <button
+                class="text-[10px] font-bold text-primary opacity-60 hover:opacity-100 transition-opacity uppercase">Reply</button>
+              <span class="text-white/10">•</span>
+              <span class="text-[10px] opacity-30 uppercase font-bold">Verified Booking</span>
+            </div>
+          </div>
+
+          <div class="review-card glass-panel p-6 border border-white/5">
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/150?u=r2" class="w-10 h-10 rounded-full border border-white/10" alt="">
+                <div>
+                  <p class="font-bold text-sm">Sara Singh</p>
+                  <p class="text-[10px] opacity-40">Box Cricket • Feb 10, 2026</p>
+                </div>
+              </div>
+              <div class="text-yellow-400 text-sm">★★★★<span class="opacity-30">★</span></div>
+            </div>
+            <p class="text-sm opacity-60 italic leading-relaxed">"Great experience overall. The booking process was
+              smooth and the staff was helpful. Minor issue with the netting but promptly fixed."</p>
+            <div class="mt-4 flex items-center gap-2">
+              <button
+                class="text-[10px] font-bold text-primary opacity-60 hover:opacity-100 transition-opacity uppercase">Reply</button>
+              <span class="text-white/10">•</span>
+              <span class="text-[10px] opacity-30 uppercase font-bold">Verified Booking</span>
+            </div>
+          </div>
+
+          <div class="review-card glass-panel p-6 border border-white/5">
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/150?u=r3" class="w-10 h-10 rounded-full border border-white/10" alt="">
+                <div>
+                  <p class="font-bold text-sm">Aditya Menon</p>
+                  <p class="text-[10px] opacity-40">Main Turf • Feb 09, 2026</p>
+                </div>
+              </div>
+              <div class="text-yellow-400 text-sm">★★★★★</div>
+            </div>
+            <p class="text-sm opacity-60 italic leading-relaxed">"Best turf in Chennai. Premium quality grass, well-lit
+              and good ventilation. The pay-by-QR wallet system is incredibly convenient."</p>
+            <div class="mt-4 pt-4 border-t border-white/5 bg-primary/5 rounded-lg p-3 border border-primary/10">
+              <p class="text-[10px] opacity-40 mb-1 uppercase font-bold">Owner Reply</p>
+              <p class="text-xs italic opacity-60">"Thank you Aditya! We're glad you enjoyed the experience. Looking
+                forward to your next visit."</p>
+            </div>
+          </div>
+
+          <div class="review-card glass-panel p-6 border border-white/5">
+            <div class="flex justify-between items-start mb-4">
+              <div class="flex items-center gap-3">
+                <img src="https://i.pravatar.cc/150?u=r4" class="w-10 h-10 rounded-full border border-white/10" alt="">
+                <div>
+                  <p class="font-bold text-sm">Marcus Chen</p>
+                  <p class="text-[10px] opacity-40">Tennis Court • Feb 08, 2026</p>
+                </div>
+              </div>
+              <div class="text-yellow-400 text-sm">★★★<span class="opacity-30">★★</span></div>
+            </div>
+            <p class="text-sm opacity-60 italic leading-relaxed">"Court was decent but could use some resurfacing. The
+              facilities are clean though. Hope to see improvements soon."</p>
+            <div class="mt-4 flex items-center gap-2">
+              <button
+                class="text-[10px] font-bold text-primary opacity-60 hover:opacity-100 transition-opacity uppercase">Reply</button>
+              <span class="text-white/10">•</span>
+              <span class="text-[10px] text-yellow-500 uppercase font-bold">Needs Response</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="mt-auto p-10 border-t border-white/5">
+      <div
+        class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-4 opacity-40 text-xs">
+        <p>© 2026 Sports Arena. Owner Portal.</p>
+      </div>
+    </footer>
+  </div>
+</body>
+
+</html>
