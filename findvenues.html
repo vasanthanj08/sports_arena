@@ -171,63 +171,16 @@
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
     integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="api.js"></script>
 
   <script>
-    // Mock Venue Data (Chennai Locations as Example)
-    const venues = [
-      {
-        id: 1,
-        name: "Aadukalam Arena - A",
-        address: "T. Nagar, Chennai",
-        lat: 13.0418,
-        lng: 80.2341,
-        price: 35,
-        rating: 4.8,
-        sport: "Football",
-        image: "https://images.unsplash.com/photo-1551958219-acbc608c6377?q=80&w=400"
-      },
-      {
-        id: 2,
-        name: "Power Six Cricket Nets",
-        address: "Anna Nagar, Chennai",
-        lat: 13.0850,
-        lng: 80.2101,
-        price: 25,
-        rating: 4.6,
-        sport: "Cricket",
-        image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?q=80&w=400"
-      },
-      {
-        id: 3,
-        name: "Smashers Badminton Club",
-        address: "Velachery, Chennai",
-        lat: 12.9815,
-        lng: 80.2180,
-        price: 15,
-        rating: 4.9,
-        sport: "Badminton",
-        image: "https://images.unsplash.com/photo-1626225967045-9410dd99fa70?q=80&w=400"
-      },
-      {
-        id: 4,
-        name: "United Turf Hub",
-        address: "Adyar, Chennai",
-        lat: 13.0033,
-        lng: 80.2550,
-        price: 40,
-        rating: 4.5,
-        sport: "Football",
-        image: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=400"
-      }
-    ];
-
     // Initialize Map
     const map = L.map('map', {
-      zoomControl: false // Customizing zoom position later
+      zoomControl: false
     }).setView([13.0418, 80.2341], 12);
 
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '© OpenStreetMap'
+      attribution: '&copy; OpenStreetMap'
     }).addTo(map);
 
     // Custom Marker Icon
@@ -238,20 +191,41 @@
       iconAnchor: [9, 9]
     });
 
-    const markers = [];
+    let markers = [];
+    let allVenues = [];
+
+    // Fetch venues from API
+    async function fetchVenues(sport = '') {
+      try {
+        const params = sport ? `?sport=${encodeURIComponent(sport)}` : '';
+        allVenues = await apiFetch('/turfs' + params);
+        renderVenues(allVenues);
+      } catch (err) {
+        console.error('Failed to load venues:', err);
+        showToast('Failed to load venues', 'error');
+      }
+    }
 
     // Render Venue Cards
-    function renderVenues() {
+    function renderVenues(venues) {
       const listContainer = document.getElementById('venue-list');
       listContainer.innerHTML = '';
 
+      // Clear old markers
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+
+      if (venues.length === 0) {
+        listContainer.innerHTML = '<p class="text-center opacity-40 py-10">No venues found</p>';
+        return;
+      }
+
       venues.forEach(venue => {
-        // Create Card
         const card = document.createElement('div');
         card.className = "venue-card p-3 rounded-2xl border border-white/5 flex gap-4 bg-white/[0.02]";
         card.innerHTML = `
-          <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0">
-            <img src="${venue.image}" class="w-full h-full object-cover" alt="${venue.name}">
+          <div class="w-24 h-24 rounded-xl overflow-hidden shrink-0 bg-gray-800">
+            ${venue.image_url ? `<img src="${venue.image_url}" class="w-full h-full object-cover" alt="${venue.name}">` : ''}
           </div>
           <div class="flex-1 flex flex-col justify-between py-1">
             <div>
@@ -262,38 +236,54 @@
                   ${venue.rating}
                 </div>
               </div>
-              <p class="text-[11px] opacity-40 mt-0.5">${venue.address}</p>
+              <p class="text-[11px] opacity-40 mt-0.5">${venue.location}, ${venue.city}</p>
               <span class="text-[9px] px-1.5 py-0.5 bg-white/5 rounded mt-2 inline-block font-bold tracking-wider uppercase opacity-60">${venue.sport}</span>
             </div>
             <div class="flex items-center justify-between mt-2">
-              <p class="text-primary font-bold text-sm">$${venue.price}<span class="text-[10px] opacity-40 font-normal">/hr</span></p>
-              <button class="px-3 py-1 bg-primary text-bg font-bold text-[10px] rounded-lg">BOOK</button>
+              <p class="text-primary font-bold text-sm">$${venue.price_per_hour}<span class="text-[10px] opacity-40 font-normal">/hr</span></p>
+              <button onclick="bookVenue(${venue.id})" class="px-3 py-1 bg-primary text-bg font-bold text-[10px] rounded-lg">BOOK</button>
             </div>
           </div>
         `;
 
-        card.addEventListener('click', () => {
-          map.flyTo([venue.lat, venue.lng], 15);
-          markers.find(m => m.options.id === venue.id).openPopup();
+        card.addEventListener('click', (e) => {
+          if (e.target.tagName !== 'BUTTON') {
+            if (venue.latitude && venue.longitude) {
+              map.flyTo([venue.latitude, venue.longitude], 15);
+              const m = markers.find(m => m.options.id === venue.id);
+              if (m) m.openPopup();
+            }
+          }
         });
 
         listContainer.appendChild(card);
 
-        // Add Marker to Map
-        const marker = L.marker([venue.lat, venue.lng], {
-          icon: customIcon,
-          id: venue.id
-        }).addTo(map);
+        // Add map marker if lat/lng available
+        if (venue.latitude && venue.longitude) {
+          const marker = L.marker([venue.latitude, venue.longitude], {
+            icon: customIcon,
+            id: venue.id
+          }).addTo(map);
 
-        marker.bindPopup(`
-          <div style="font-family: 'DM Sans', sans-serif;">
-            <p style="font-weight: bold; margin-bottom: 4px;">${venue.name}</p>
-            <p style="font-size: 11px; opacity: 0.8;">${venue.sport} • $${venue.price}/hr</p>
-          </div>
-        `);
+          marker.bindPopup(`
+            <div style="font-family: 'DM Sans', sans-serif;">
+              <p style="font-weight: bold; margin-bottom: 4px;">${venue.name}</p>
+              <p style="font-size: 11px; opacity: 0.8;">${venue.sport} &bull; $${venue.price_per_hour}/hr</p>
+            </div>
+          `);
 
-        markers.push(marker);
+          markers.push(marker);
+        }
       });
+    }
+
+    function bookVenue(turfId) {
+      if (!getToken()) {
+        showToast('Please login to book a venue', 'info');
+        setTimeout(() => window.location.href = '/loginpage.html', 1000);
+        return;
+      }
+      showToast('Booking feature coming soon!', 'info');
     }
 
     function locateUser() {
@@ -305,21 +295,23 @@
       L.marker(e.latlng).addTo(map).bindPopup("You are here").openPopup();
     });
 
-    // Initial Render
-    window.onload = () => {
-      renderVenues();
-    };
-
-    // Sport chip toggle interaction
+    // Sport chip toggle + filter
     document.querySelectorAll('.sport-chip').forEach(chip => {
       chip.addEventListener('click', () => {
-        document.querySelector('.sport-chip.active').classList.remove('active', 'bg-primary', 'text-bg');
-        document.querySelector('.sport-chip.active')?.classList.add('bg-white/5');
-
+        document.querySelectorAll('.sport-chip').forEach(c => {
+          c.classList.remove('active');
+          c.classList.add('bg-white/5');
+        });
         chip.classList.add('active');
         chip.classList.remove('bg-white/5');
+
+        const sport = chip.textContent.trim();
+        fetchVenues(sport === 'All' ? '' : sport);
       });
     });
+
+    // Initial load
+    fetchVenues();
   </script>
 </body>
 

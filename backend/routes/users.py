@@ -71,3 +71,25 @@ def dashboard():
         },
         "recent_bookings": [b.to_dict(include_details=True) for b in recent],
     }), 200
+
+
+@users_bp.route("/wallet", methods=["GET"])
+@jwt_required()
+def wallet():
+    """Wallet balance and transactions — powers wallet.html"""
+    from models.wallet import Wallet, Transaction
+    identity = get_jwt_identity()
+    w = Wallet.query.filter_by(user_id=identity["id"]).first()
+    if not w:
+        return jsonify({"balance": 0, "transactions": []}), 200
+
+    txs = (
+        Transaction.query
+        .filter_by(wallet_id=w.id)
+        .order_by(Transaction.created_at.desc())
+        .all()
+    )
+    return jsonify({
+        "wallet": w.to_dict(),
+        "transactions": [t.to_dict() for t in txs],
+    }), 200

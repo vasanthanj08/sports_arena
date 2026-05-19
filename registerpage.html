@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" class="h-full">
- <head>
+
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sports Arena - Login &amp; Register</title>
@@ -8,10 +9,14 @@
   <script src="/_sdk/element_sdk.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap"
+    rel="stylesheet">
   <style>
-    * { box-sizing: border-box; }
-    
+    * {
+      box-sizing: border-box;
+    }
+
     :root {
       --bg: #0B1120;
       --surface: #141E33;
@@ -20,17 +25,23 @@
       --secondary: #1B5E20;
     }
 
-    html, body { 
-      margin: 0; 
-      padding: 0; 
-      height: 100%; 
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
       width: 100%;
       background: var(--bg);
       color: var(--text);
     }
 
-    .font-display { font-family: 'Bebas Neue', sans-serif; }
-    .font-body { font-family: 'DM Sans', sans-serif; }
+    .font-display {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .font-body {
+      font-family: 'DM Sans', sans-serif;
+    }
 
     /* Scrollable container */
     #app-wrapper {
@@ -50,14 +61,48 @@
       pointer-events: none;
       animation: float 8s ease-in-out infinite;
     }
-    .orb-1 { width: 500px; height: 500px; background: var(--primary); top: -10%; left: -10%; animation-delay: 0s; }
-    .orb-2 { width: 400px; height: 400px; background: var(--primary); bottom: 30%; right: -5%; animation-delay: -4s; }
-    .orb-3 { width: 300px; height: 300px; background: var(--secondary); top: 50%; left: 50%; animation-delay: -2s; }
+
+    .orb-1 {
+      width: 500px;
+      height: 500px;
+      background: var(--primary);
+      top: -10%;
+      left: -10%;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 400px;
+      height: 400px;
+      background: var(--primary);
+      bottom: 30%;
+      right: -5%;
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 300px;
+      height: 300px;
+      background: var(--secondary);
+      top: 50%;
+      left: 50%;
+      animation-delay: -2s;
+    }
 
     @keyframes float {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(30px, -20px) scale(1.05); }
-      66% { transform: translate(-20px, 20px) scale(0.95); }
+
+      0%,
+      100% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      33% {
+        transform: translate(30px, -20px) scale(1.05);
+      }
+
+      66% {
+        transform: translate(-20px, 20px) scale(0.95);
+      }
     }
 
     .field-lines {
@@ -71,19 +116,37 @@
     }
 
     /* Reveal animations */
-    .reveal { 
-      opacity: 0; 
-      transform: translateY(30px); 
-      animation: revealUp 0.8s ease forwards; 
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: revealUp 0.8s ease forwards;
     }
-    .reveal-d1 { animation-delay: 0.1s; }
-    .reveal-d2 { animation-delay: 0.25s; }
-    .reveal-d3 { animation-delay: 0.4s; }
-    .reveal-d4 { animation-delay: 0.55s; }
-    .reveal-d5 { animation-delay: 0.7s; }
+
+    .reveal-d1 {
+      animation-delay: 0.1s;
+    }
+
+    .reveal-d2 {
+      animation-delay: 0.25s;
+    }
+
+    .reveal-d3 {
+      animation-delay: 0.4s;
+    }
+
+    .reveal-d4 {
+      animation-delay: 0.55s;
+    }
+
+    .reveal-d5 {
+      animation-delay: 0.7s;
+    }
 
     @keyframes revealUp {
-      to { opacity: 1; transform: translateY(0); }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* Logo pulse */
@@ -94,9 +157,17 @@
       border-radius: 12px;
       animation: pulse-ring 2.5s ease-out infinite;
     }
+
     @keyframes pulse-ring {
-      0% { transform: scale(1); opacity: 0.6; }
-      100% { transform: scale(1.4); opacity: 0; }
+      0% {
+        transform: scale(1);
+        opacity: 0.6;
+      }
+
+      100% {
+        transform: scale(1.4);
+        opacity: 0;
+      }
     }
 
     /* Section styling */
@@ -374,150 +445,148 @@
       }
     }
   </style>
-  <style>@view-transition { navigation: auto; }</style>
+  <style>
+    @view-transition {
+      navigation: auto;
+    }
+  </style>
   <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
- </head>
- <body class="font-body"><!-- Background effects -->
+</head>
+
+<body class="font-body"><!-- Background effects -->
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
   <div class="field-lines"></div><!-- Header -->
   <header>
-   <div class="nav-container">
-    <div class="logo reveal reveal-d1">
-     <div class="logo-icon">
-      <div class="logo-pulse"></div>
-      <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" /> <rect x="8" y="12" width="32" height="24" rx="3" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" /> <line x1="24" y1="12" x2="24" y2="36" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" /> <circle cx="24" cy="24" r="5" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" /> <circle cx="24" cy="24" r="2.5" fill="var(--primary)" /> <text x="10" y="46" font-family="'Bebas Neue', sans-serif" font-size="6" fill="var(--primary)" opacity="0.5">
-        SA
-       </text>
-      </svg>
-     </div>
-     <div><span class="logo-text"><span class="logo-text-main">SPORTS</span><span class="logo-text-accent"> ARENA</span></span>
-     </div>
+    <div class="nav-container">
+      <div class="logo reveal reveal-d1">
+        <div class="logo-icon">
+          <div class="logo-pulse"></div>
+          <svg width="48" height="48" viewbox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)"
+              stroke-width="2" />
+            <rect x="8" y="12" width="32" height="24" rx="3" fill="none" stroke="var(--primary)" stroke-width="1.5"
+              opacity="0.6" />
+            <line x1="24" y1="12" x2="24" y2="36" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" />
+            <circle cx="24" cy="24" r="5" fill="none" stroke="var(--primary)" stroke-width="1.5" opacity="0.6" />
+            <circle cx="24" cy="24" r="2.5" fill="var(--primary)" /> <text x="10" y="46"
+              font-family="'Bebas Neue', sans-serif" font-size="6" fill="var(--primary)" opacity="0.5">
+              SA
+            </text>
+          </svg>
+        </div>
+        <div><span class="logo-text"><span class="logo-text-main">SPORTS</span><span class="logo-text-accent">
+              ARENA</span></span>
+        </div>
+      </div>
     </div>
-   </div>
   </header><!-- Main scrollable content -->
   <div id="app-wrapper"><!-- Register Section -->
-   <section class="auth-section reveal reveal-d2">
-    <div class="auth-container">
-     <h2 id="register-title" class="auth-title">REGISTER</h2>
-     <p class="auth-subtitle">Join the ultimate turf booking platform</p>
-     <form id="register-form">
-      <div class="form-group"><label for="register-name">Full Name</label> <input type="text" id="register-name" placeholder="Enter your full name" required>
+    <section class="auth-section reveal reveal-d2">
+      <div class="auth-container">
+        <h2 id="register-title" class="auth-title">REGISTER</h2>
+        <p class="auth-subtitle">Join the ultimate turf booking platform</p>
+        <form id="register-form">
+          <div class="form-group"><label for="register-name">Full Name</label> <input type="text" id="register-name"
+              placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group"><label for="register-email">Email Address</label> <input type="email"
+              id="register-email" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group"><label for="register-mobile">Mobile Number</label> <input type="tel"
+              id="register-mobile" placeholder="Enter your mobile number" required>
+          </div>
+          <div class="form-group"><label for="register-role">Select Your Role</label> <select id="register-role"
+              required>
+              <option value="">Choose your role</option>
+              <option value="Player">🎮 Player</option>
+              <option value="Turf Owner">🏟️ Turf Owner</option>
+              <option value="Admin">👨‍💼 Admin</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="register-password">Create Password</label> <input type="password"
+              id="register-password" placeholder="Create a strong password" required>
+          </div>
+          <div class="form-group"><label for="register-confirm">Confirm Password</label> <input type="password"
+              id="register-confirm" placeholder="Confirm your password" required>
+          </div><button type="submit" class="btn-primary">CREATE ACCOUNT</button>
+        </form>
+        <div class="form-divider">
+          OR
+        </div><button type="button" class="btn-primary"
+          style="background: rgba(0, 230, 118, 0.15); color: var(--primary); border: 1.5px solid var(--primary);"> SIGN
+          UP WITH GOOGLE </button>
+        <div class="auth-toggle"><span>Already have an account?</span> <button type="button">Sign In</button>
+        </div>
       </div>
-      <div class="form-group"><label for="register-email">Email Address</label> <input type="email" id="register-email" placeholder="Enter your email" required>
+    </section><!-- Footer -->
+    <footer>
+      <div class="footer-content">
+        <div class="footer-logo">
+          <svg width="20" height="20" viewbox="0 0 48 48" fill="none">
+            <rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)"
+              stroke-width="2" />
+            <circle cx="24" cy="24" r="2.5" fill="var(--primary)" />
+          </svg><span>SPORTS <span style="color: var(--primary);">ARENA</span></span>
+        </div>
+        <p id="footer-text" class="footer-text">© 2025 Sports Arena. All rights reserved. Game on. 🏆</p>
       </div>
-      <div class="form-group"><label for="register-mobile">Mobile Number</label> <input type="tel" id="register-mobile" placeholder="Enter your mobile number" required>
-      </div>
-      <div class="form-group"><label for="register-role">Select Your Role</label> <select id="register-role" required> <option value="">Choose your role</option> <option value="Player">🎮 Player</option> <option value="Turf Owner">🏟️ Turf Owner</option> <option value="Admin">👨‍💼 Admin</option> </select>
-      </div>
-      <div class="form-group"><label for="register-password">Create Password</label> <input type="password" id="register-password" placeholder="Create a strong password" required>
-      </div>
-      <div class="form-group"><label for="register-confirm">Confirm Password</label> <input type="password" id="register-confirm" placeholder="Confirm your password" required>
-      </div><button type="submit" class="btn-primary">CREATE ACCOUNT</button>
-     </form>
-     <div class="form-divider">
-      OR
-     </div><button type="button" class="btn-primary" style="background: rgba(0, 230, 118, 0.15); color: var(--primary); border: 1.5px solid var(--primary);"> SIGN UP WITH GOOGLE </button>
-     <div class="auth-toggle"><span>Already have an account?</span> <button type="button">Sign In</button>
-     </div>
-    </div>
-   </section><!-- Footer -->
-   <footer>
-    <div class="footer-content">
-     <div class="footer-logo">
-      <svg width="20" height="20" viewbox="0 0 48 48" fill="none"><rect x="2" y="2" width="44" height="44" rx="10" fill="var(--surface)" stroke="var(--primary)" stroke-width="2" /> <circle cx="24" cy="24" r="2.5" fill="var(--primary)" />
-      </svg><span>SPORTS <span style="color: var(--primary);">ARENA</span></span>
-     </div>
-     <p id="footer-text" class="footer-text">© 2025 Sports Arena. All rights reserved. Game on. 🏆</p>
-    </div>
-   </footer>
+    </footer>
   </div>
+  <script src="api.js"></script>
   <script>
-    const defaultConfig = {
-      background_color: '#0B1120',
-      surface_color: '#141E33',
-      text_color: '#E8ECF4',
-      primary_color: '#00E676',
-      secondary_color: '#1B5E20',
-      font_family: 'Bebas Neue',
-      font_size: 16,
-      register_title: 'REGISTER',
-      footer_text: '© 2025 Sports Arena. All rights reserved. Game on. 🏆'
-    };
+    // If already logged in, redirect
+    if (getToken()) redirectByRole(getUser());
 
-    // Element SDK Init
-    window.elementSdk.init({
-      defaultConfig,
-      onConfigChange: async (config) => {
-        const root = document.documentElement;
-        root.style.setProperty('--bg', config.background_color || defaultConfig.background_color);
-        root.style.setProperty('--surface', config.surface_color || defaultConfig.surface_color);
-        root.style.setProperty('--text', config.text_color || defaultConfig.text_color);
-        root.style.setProperty('--primary', config.primary_color || defaultConfig.primary_color);
-        root.style.setProperty('--secondary', config.secondary_color || defaultConfig.secondary_color);
-
-        document.getElementById('register-title').textContent = config.register_title || defaultConfig.register_title;
-        document.getElementById('footer-text').textContent = config.footer_text || defaultConfig.footer_text;
-      },
-      mapToCapabilities: (config) => ({
-        recolorables: [
-          {
-            get: () => config.background_color || defaultConfig.background_color,
-            set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); }
-          },
-          {
-            get: () => config.surface_color || defaultConfig.surface_color,
-            set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); }
-          },
-          {
-            get: () => config.text_color || defaultConfig.text_color,
-            set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); }
-          },
-          {
-            get: () => config.primary_color || defaultConfig.primary_color,
-            set: (v) => { config.primary_color = v; window.elementSdk.setConfig({ primary_color: v }); }
-          },
-          {
-            get: () => config.secondary_color || defaultConfig.secondary_color,
-            set: (v) => { config.secondary_color = v; window.elementSdk.setConfig({ secondary_color: v }); }
-          }
-        ],
-        borderables: [],
-        fontEditable: {
-          get: () => config.font_family || defaultConfig.font_family,
-          set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); }
-        },
-        fontSizeable: {
-          get: () => config.font_size || defaultConfig.font_size,
-          set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); }
-        }
-      }),
-      mapToEditPanelValues: (config) => new Map([
-        ['register_title', config.register_title || defaultConfig.register_title],
-        ['footer_text', config.footer_text || defaultConfig.footer_text]
-      ])
+    // Toggle to login page
+    document.querySelector('.auth-toggle button').addEventListener('click', () => {
+      window.location.href = '/loginpage.html';
     });
 
-    // Form submission
-    document.getElementById('register-form').addEventListener('submit', (e) => {
+    // Map display role to API role
+    const roleMap = { 'Player': 'player', 'Turf Owner': 'owner', 'Admin': 'admin' };
+
+    // Form submission → real API call
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const name = document.getElementById('register-name').value;
-      const email = document.getElementById('register-email').value;
-      const mobile = document.getElementById('register-mobile').value;
-      const role = document.getElementById('register-role').value;
       const password = document.getElementById('register-password').value;
       const confirm = document.getElementById('register-confirm').value;
 
       if (password !== confirm) {
-        alert('Passwords do not match!');
+        showToast('Passwords do not match!', 'error');
         return;
       }
 
-      console.log('Register:', { name, email, mobile, role });
-      alert('Registration form ready! Connect to your backend for user creation.');
-      document.getElementById('register-form').reset();
+      const btn = e.target.querySelector('button[type="submit"]');
+      const origText = btn.textContent;
+      btn.textContent = 'CREATING ACCOUNT...';
+      btn.disabled = true;
+
+      const roleDisplay = document.getElementById('register-role').value;
+
+      try {
+        const data = await apiFetch('/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: document.getElementById('register-name').value,
+            email: document.getElementById('register-email').value,
+            mobile: document.getElementById('register-mobile').value,
+            password: password,
+            role: roleMap[roleDisplay] || 'player',
+          }),
+        });
+        setToken(data.token);
+        setUser(data.user);
+        showToast('Registration successful!', 'success');
+        setTimeout(() => redirectByRole(data.user), 500);
+      } catch (err) {
+        showToast(err.message || 'Registration failed', 'error');
+        btn.textContent = origText;
+        btn.disabled = false;
+      }
     });
   </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cb4262a50a77e93',t:'MTc3MDY0ODMxMS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
+
 </html>

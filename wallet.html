@@ -208,7 +208,7 @@
           <div
             class="w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-accent flex items-center justify-center text-[#0B1120] font-bold text-xs">
             JD</div>
-          <span class="text-sm font-bold hidden sm:inline-block">John Doe</span>
+          <span class="text-sm font-bold hidden sm:inline-block" data-user-name>John Doe</span>
         </div>
       </div>
     </header>
@@ -223,7 +223,7 @@
             <div class="flex justify-between items-start mb-10">
               <div>
                 <p class="text-[10px] uppercase tracking-[0.2em] font-bold opacity-70">Arena Credits</p>
-                <h2 class="text-4xl font-display mt-1 tracking-wider">$482.50</h2>
+                <h2 class="text-4xl font-display mt-1 tracking-wider" id="wallet-balance">$--</h2>
               </div>
               <div class="h-10 w-10 bg-white/10 rounded-lg flex items-center justify-center">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24"
@@ -302,57 +302,9 @@
                     <th class="px-6 py-3 text-right">Amount</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-white/5">
-                  <tr class="transaction-row transition-colors">
-                    <td class="px-6 py-4">
-                      <div class="flex items-center gap-3">
-                        <div
-                          class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xs font-bold">
-                          TP</div>
-                        <div>
-                          <p class="text-xs font-bold">Turf Park</p>
-                          <p class="text-[9px] opacity-40">Feb 10 • 08:30 PM</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 text-center"><span
-                        class="text-[9px] font-bold opacity-40 border border-white/10 px-2 py-0.5 rounded">SCAN</span>
-                    </td>
-                    <td class="px-6 py-4 text-right font-bold text-red-400 text-sm">-$45.00</td>
-                  </tr>
-                  <tr class="transaction-row transition-colors">
-                    <td class="px-6 py-4">
-                      <div class="flex items-center gap-3">
-                        <div
-                          class="w-8 h-8 rounded-lg bg-accent/10 flex items-center justify-center text-accent text-xs font-bold">
-                          WR</div>
-                        <div>
-                          <p class="text-xs font-bold">Wallet Top-up</p>
-                          <p class="text-[9px] opacity-40">Feb 08 • 02:00 PM</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 text-center"><span
-                        class="text-[9px] font-bold opacity-40 border border-white/10 px-2 py-0.5 rounded">CARD</span>
-                    </td>
-                    <td class="px-6 py-4 text-right font-bold text-primary text-sm">+$200.00</td>
-                  </tr>
-                  <tr class="transaction-row transition-colors">
-                    <td class="px-6 py-4">
-                      <div class="flex items-center gap-3">
-                        <div
-                          class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary text-xs font-bold">
-                          AA</div>
-                        <div>
-                          <p class="text-xs font-bold">Aadukalam Arena</p>
-                          <p class="text-[9px] opacity-40">Feb 05 • 06:00 PM</p>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="px-6 py-4 text-center"><span
-                        class="text-[9px] font-bold opacity-40 border border-white/10 px-2 py-0.5 rounded">WALLET</span>
-                    </td>
-                    <td class="px-6 py-4 text-right font-bold text-red-400 text-sm">-$35.00</td>
+                <tbody class="divide-y divide-white/5" id="transactions-body">
+                  <tr>
+                    <td colspan="3" class="px-6 py-8 text-center opacity-40">Loading transactions...</td>
                   </tr>
                 </tbody>
               </table>
@@ -390,6 +342,56 @@
       </div>
     </footer>
   </div>
+
+  <script src="api.js"></script>
+  <script>
+    requireAuth();
+
+    async function loadWallet() {
+      try {
+        const data = await apiFetch('/users/wallet');
+        const { wallet, transactions } = data;
+
+        // Update balance
+        document.getElementById('wallet-balance').textContent = '$' + wallet.balance.toFixed(2);
+
+        // Render transactions
+        const tbody = document.getElementById('transactions-body');
+        if (transactions.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="3" class="px-6 py-8 text-center opacity-40">No transactions yet</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = transactions.map(tx => {
+          const initials = tx.description.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase().slice(0, 2);
+          const isCredit = tx.type === 'credit';
+          const dateStr = new Date(tx.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+          const timeStr = new Date(tx.created_at).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+          const colorClass = isCredit ? 'text-primary' : 'text-red-400';
+          const bgClass = isCredit ? 'bg-accent/10 text-accent' : 'bg-primary/10 text-primary';
+
+          return `
+            <tr class="transaction-row transition-colors">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-8 h-8 rounded-lg ${bgClass} flex items-center justify-center text-xs font-bold">${initials}</div>
+                  <div>
+                    <p class="text-xs font-bold">${tx.description}</p>
+                    <p class="text-[9px] opacity-40">${dateStr} &bull; ${timeStr}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-center"><span class="text-[9px] font-bold opacity-40 border border-white/10 px-2 py-0.5 rounded">${tx.method.toUpperCase()}</span></td>
+              <td class="px-6 py-4 text-right font-bold ${colorClass} text-sm">${isCredit ? '+' : '-'}$${tx.amount.toFixed(2)}</td>
+            </tr>`;
+        }).join('');
+      } catch (err) {
+        showToast('Failed to load wallet', 'error');
+      }
+    }
+
+    loadWallet();
+  </script>
 </body>
 
 </html>

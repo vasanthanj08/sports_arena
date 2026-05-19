@@ -228,57 +228,86 @@
     </footer>
   </div>
 
+  <script src="api.js"></script>
   <script>
-    const bookings = [
-      { id: "BK-9021", venue: "Skyline Turf - Pitch A", sport: "Football (5-a-side)", date: "Today, 24 Oct", time: "08:00 PM – 09:00 PM", status: "upcoming", price: "₹1,200", img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=400" },
-      { id: "BK-8842", venue: "Elite Badminton Academy", sport: "Badminton - Court 3", date: "Sat, 26 Oct", time: "10:00 AM – 11:30 AM", status: "upcoming", price: "₹600", img: "https://images.unsplash.com/photo-1626225967634-24958376483f?auto=format&fit=crop&q=80&w=400" },
-      { id: "BK-7654", venue: "Downtown Arena", sport: "Basketball", date: "20 Oct, 2023", time: "06:00 PM – 07:00 PM", status: "completed", price: "₹800", img: "https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&q=80&w=400" },
-      { id: "BK-6512", venue: "The Smash Zone", sport: "Tennis", date: "15 Oct, 2023", time: "04:00 PM – 05:00 PM", status: "cancelled", price: "₹1,500", img: "https://images.unsplash.com/photo-1595435063131-08f36c4b223c?auto=format&fit=crop&q=80&w=400" }
-    ];
+    requireAuth();
 
-    function renderBookings(filter = 'upcoming') {
+    let allBookings = [];
+
+    async function loadBookings() {
+      try {
+        allBookings = await apiFetch('/bookings/me');
+        renderBookings('confirmed');
+      } catch (err) {
+        showToast('Failed to load bookings', 'error');
+      }
+    }
+
+    function renderBookings(filter = 'confirmed') {
       const container = document.getElementById('booking-container');
-      const filtered = bookings.filter(b => b.status === filter);
+      const statusMap = { 'upcoming': 'confirmed', 'confirmed': 'confirmed', 'completed': 'completed', 'cancelled': 'cancelled' };
+      const filterStatus = statusMap[filter] || filter;
+      const filtered = allBookings.filter(b => b.status === filterStatus);
+
       if (filtered.length === 0) {
         container.innerHTML = `<div class="glass-card p-16 flex flex-col items-center text-center rounded-3xl"><h3 class="text-xl font-display tracking-widest">No ${filter} bookings</h3><p class="text-sm opacity-40 mt-2">Ready to play? Book a venue now.</p><a href="findvenues.html" class="mt-6 bg-primary text-[#0B1120] px-6 py-2.5 rounded-xl font-bold text-sm hover:shadow-[0_0_20px_rgba(0,230,118,0.3)] transition-all">Find a Venue</a></div>`;
         return;
       }
-      container.innerHTML = filtered.map(b => `
+
+      container.innerHTML = filtered.map(b => {
+        const turfName = b.turf ? b.turf.name : 'Unknown Venue';
+        const sport = b.turf ? b.turf.sport : '';
+        const time = b.slot ? b.slot.time_label : '';
+        const dateStr = new Date(b.booking_date).toLocaleDateString('en-US', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+        const imgUrl = b.turf && b.turf.image_url ? b.turf.image_url : 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=400';
+        const statusClass = b.status === 'confirmed' ? 'status-upcoming' : b.status === 'completed' ? 'status-completed' : 'status-cancelled';
+
+        return `
         <div class="glass-card overflow-hidden flex flex-col md:flex-row group cursor-pointer hover:border-primary/30 transition-all duration-300">
           <div class="w-full md:w-48 h-32 md:h-auto overflow-hidden flex-shrink-0">
-            <img src="${b.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Venue">
+            <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" alt="Venue">
           </div>
           <div class="flex-1 p-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
             <div class="space-y-2">
               <div class="flex items-center gap-3">
-                <span class="status-badge status-${b.status}">${b.status}</span>
-                <span class="text-[10px] text-white/30 font-mono">${b.id}</span>
+                <span class="status-badge ${statusClass}">${b.status}</span>
+                <span class="text-[10px] text-white/30 font-mono">${b.booking_ref}</span>
               </div>
-              <h4 class="font-bold text-lg">${b.venue}</h4>
+              <h4 class="font-bold text-lg">${turfName}</h4>
               <div class="flex flex-wrap gap-x-4 gap-y-1 text-sm opacity-40">
-                <span>🏟 ${b.sport}</span>
-                <span>📅 ${b.date}</span>
-                <span>⏰ ${b.time}</span>
+                <span>${sport}</span>
+                <span>${dateStr}</span>
+                <span>${time}</span>
               </div>
             </div>
             <div class="flex items-center justify-between md:flex-col md:items-end gap-4">
               <div class="text-right">
                 <p class="text-[10px] opacity-40 uppercase">Paid</p>
-                <p class="text-xl font-bold">${b.price}</p>
+                <p class="text-xl font-bold">$${b.amount.toFixed(2)}</p>
               </div>
               <div class="flex gap-2">
-                ${b.status === 'upcoming' ? `
-                  <button class="px-4 py-2 bg-white/5 rounded-lg text-xs font-bold hover:bg-white/10 transition-all">Reschedule</button>
-                  <button class="bg-primary text-[#0B1120] px-4 py-2 rounded-lg text-xs font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform">Get QR Code</button>
+                ${b.status === 'confirmed' ? `
+                  <button onclick="cancelBooking(${b.id})" class="px-4 py-2 bg-red-500/10 text-red-400 rounded-lg text-xs font-bold hover:bg-red-500/20 transition-all">Cancel</button>
+                  <button class="bg-primary text-[#0B1120] px-4 py-2 rounded-lg text-xs font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-transform">View Details</button>
                 ` : `
-                  <button class="px-4 py-2 bg-white/5 rounded-lg text-xs font-bold hover:bg-white/10 transition-all">View Receipt</button>
                   <a href="findvenues.html" class="bg-accent text-white px-4 py-2 rounded-lg text-xs font-bold transition-all hover:bg-accent/80">Rebook Venue</a>
                 `}
               </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
+    }
+
+    async function cancelBooking(bookingId) {
+      if (!confirm('Are you sure you want to cancel this booking?')) return;
+      try {
+        await apiFetch(`/bookings/${bookingId}/cancel`, { method: 'PUT' });
+        showToast('Booking cancelled and refund issued', 'success');
+        loadBookings();
+      } catch (err) {
+        showToast(err.message || 'Failed to cancel booking', 'error');
+      }
     }
 
     function switchTab(tab) {
@@ -289,7 +318,7 @@
       renderBookings(tab);
     }
 
-    window.onload = () => renderBookings('upcoming');
+    loadBookings();
   </script>
 </body>
 

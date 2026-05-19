@@ -1,0 +1,71 @@
+# ──────────────────────────────────────────────
+#  Sports Arena – .gitignore
+# ──────────────────────────────────────────────
+
+# ── Secrets & Environment Variables ───────────
+.env
+.env.*
+!.env.example          # keep the example template
+
+# ── Python ────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pdb
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env/
+ENV/
+
+# Distribution / packaging
+dist/
+build/
+*.egg-info/
+*.egg
+
+# ── Flask / SQLAlchemy ─────────────────────────
+instance/              # Flask instance folder (contains dev DB, config overrides)
+*.db                   # SQLite database files
+*.sqlite
+*.sqlite3
+
+# Flask session files
+flask_session/
+
+# ── Logs ──────────────────────────────────────
+*.log
+logs/
+
+# ── OS / Editor Clutter ────────────────────────
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# VS Code
+.vscode/
+
+# JetBrains / PyCharm
+.idea/
+*.iml
+
+# ── Node (if front-end tooling is added later) ─
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── Miscellaneous ──────────────────────────────
+*.bak
+*.swp
+*.tmp
